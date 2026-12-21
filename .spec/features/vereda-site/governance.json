@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "large": true,
+  "documentationContract": "onp-docs-v1",
+  "domains": [],
+  "clientRequest": "analise o site facul.dev/pt/about. Crie um rep no github já com dominio na vercel. Quero que você faça nesse estilo, mas o foco do site vai ser biblia: leitura (apps ou websites que disponibilizam gratuitamente a leitura da biblia em varias versões), contextos historicos, curiosidades e insight sobre o porque foi daquela forma (como os 3 cantos do galo); aba parecida com a do facul.dev para teologia e cursos; outras abas como indicação de livros gospels com monetização pela Amazon (livros respeitados e aceitos pela maioria das denominações, C.S. Lewis, Billy Graham).",
+  "review": {
+    "summary": "Projeto novo (sem domínios ou PRDs/ADRs anteriores). Constituicao base verificada (P-001 e P-002); sem segredos em código, AMAZON_TAG via variável de ambiente, links de afiliado marcados com rel=sponsored e aviso explícito.",
+    "reviewer": "Antigravity (sessão 46a91474-c3dd-4d8d-8e06-b24f4c92178e)",
+    "conflicts": [],
+    "fingerprint": "cc5e16625d0636b0df4da9fe0c1f93da424ee34964aaa5da0e3fbcf6a345e225",
+    "ownFingerprint": "cc5e16625d0636b0df4da9fe0c1f93da424ee34964aaa5da0e3fbcf6a345e225",
+    "reviewedAt": "2026-12-21T16:19:07.347Z",
+    "documents": [
+      ".spec/features/vereda-site/prd.md",
+      ".spec/features/vereda-site/adr.md",
+      ".spec/features/vereda-site/design.md",
+      ".spec/features/vereda-site/spec.md",
+      ".spec/features/vereda-site/tasks.md",
+      ".spec/features/vereda-site/research.md",
+      ".spec/constituicao.md",
+      "onpspec.config.json"
+    ]
+  },
+  "decisions": []
+}

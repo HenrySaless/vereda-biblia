@@ -1,0 +1,72 @@
+{
+  "feature": "vereda-site",
+  "timestamp": "2026-12-21T16:19:07.902Z",
+  "gitRev": null,
+  "command": "node --test --test-reporter=tap tests/vereda-site.test.ts",
+  "reporter": "tap",
+  "exitCode": 0,
+  "testsParsed": 12,
+  "results": {
+    "AC-001": {
+      "status": "pass",
+      "testName": "@spec:AC-001 Página inicial mostra a marca Vereda e links para todas as áreas",
+      "method": "tap"
+    },
+    "AC-002": {
+      "status": "pass",
+      "testName": "@spec:AC-002 Lista de Bíblias gratuitas tem pelo menos 12 recursos verificáveis",
+      "method": "tap"
+    },
+    "AC-003": {
+      "status": "pass",
+      "testName": "@spec:AC-003 Filtro por plataforma Android retorna apenas recursos disponíveis no Android",
+      "method": "tap"
+    },
+    "AC-004": {
+      "status": "pass",
+      "testName": "@spec:AC-004 Linha do tempo tem pelo menos 8 épocas em ordem cronológica com referências",
+      "method": "tap"
+    },
+    "AC-005": {
+      "status": "pass",
+      "testName": "@spec:AC-005 Página Por quê? tem pelo menos 10 curiosidades com referências e consenso",
+      "method": "tap"
+    },
+    "AC-006": {
+      "status": "pass",
+      "testName": "@spec:AC-006 Página dos cantos do galo explica Marcos 14:30 e João 21:15-17",
+      "method": "tap"
+    },
+    "AC-007": {
+      "status": "pass",
+      "testName": "@spec:AC-007 Cursos de teologia têm pelo menos 12 cursos gratuitos com metadados completos",
+      "method": "tap"
+    },
+    "AC-008": {
+      "status": "pass",
+      "testName": "@spec:AC-008 Filtros combinados em Cursos (Línguas originais + Inglês) retornam só os que atendem ambos",
+      "method": "tap"
+    },
+    "AC-009": {
+      "status": "pass",
+      "testName": "@spec:AC-009 Links de livros levam à Amazon Brasil com tag de associado e rel patrocinado",
+      "method": "tap"
+    },
+    "AC-010": {
+      "status": "pass",
+      "testName": "@spec:AC-010 Página de Livros inclui C.S. Lewis, Billy Graham e aviso de afiliado",
+      "method": "tap"
+    },
+    "AC-011": {
+      "status": "pass",
+      "testName": "@spec:AC-011 Busca global por 'galo' retorna a curiosidade dos cantos do galo com link",
+      "method": "tap"
+    },
+    "AC-012": {
+      "status": "pass",
+      "testName": "@spec:AC-012 Página Sobre explica critérios de curadoria e links de afiliado",
+      "method": "tap"
+    }
+  },
+  "principles": {}
+}

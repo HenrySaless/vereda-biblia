@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "sinais": {
+    "REVISAO_IMPACTO_PENDENTE::vereda-site::.spec\\features\\vereda-site\\governance.json": {
+      "codigo": "REVISAO_IMPACTO_PENDENTE",
+      "feature": "vereda-site",
+      "ref": ".spec\\features\\vereda-site\\governance.json",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-12-21T16:18:06.251Z",
+      "ultimaVez": "2026-12-21T16:18:48.740Z",
+      "gitRev": null
+    },
+    "STATUS_INVALIDO::vereda-site::.spec\\features\\vereda-site\\spec.md": {
+      "codigo": "STATUS_INVALIDO",
+      "feature": "vereda-site",
+      "ref": ".spec\\features\\vereda-site\\spec.md",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-001": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-001",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-002": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-002",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-003": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-003",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-004": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-004",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-005": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-005",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-006": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-006",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-007": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-007",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-008": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-008",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-009": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-009",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-010": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-010",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-011": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-011",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "AC_SEM_PROVA::vereda-site::AC-012": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "vereda-site",
+      "ref": "AC-012",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "ARQUIVO_ORFAO::—::src/app/not-found.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "src/app/not-found.tsx",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "ARQUIVO_ORFAO::—::src/components/BiblesDirectory.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "src/components/BiblesDirectory.tsx",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "ARQUIVO_ORFAO::—::src/components/BooksDirectory.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "src/components/BooksDirectory.tsx",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "ARQUIVO_ORFAO::—::src/components/CoursesDirectory.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "src/components/CoursesDirectory.tsx",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "ARQUIVO_ORFAO::—::src/components/DailyInsight.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "src/components/DailyInsight.tsx",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "ARQUIVO_ORFAO::—::src/components/ThemeToggle.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "src/components/ThemeToggle.tsx",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "ARQUIVO_ORFAO::—::src/components/ui.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "src/components/ui.tsx",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "ARQUIVO_ORFAO::—::src/lib/site.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "src/lib/site.ts",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "ARQUIVO_ORFAO::—::src/lib/types.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "src/lib/types.ts",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:18:06.253Z",
+      "gitRev": null
+    },
+    "GLOB_SEM_ARQUIVOS::—::P-002": {
+      "codigo": "GLOB_SEM_ARQUIVOS",
+      "feature": "—",
+      "ref": "P-002",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-12-21T16:18:06.253Z",
+      "ultimaVez": "2026-12-21T16:19:08.310Z",
+      "gitRev": null
+    },
+    "ASM_ABERTA::vereda-site::ASM-001": {
+      "codigo": "ASM_ABERTA",
+      "feature": "vereda-site",
+      "ref": "ASM-001",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:48.741Z",
+      "ultimaVez": "2026-12-21T16:18:48.741Z",
+      "gitRev": null
+    },
+    "ASM_ABERTA::vereda-site::ASM-002": {
+      "codigo": "ASM_ABERTA",
+      "feature": "vereda-site",
+      "ref": "ASM-002",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:48.741Z",
+      "ultimaVez": "2026-12-21T16:18:48.741Z",
+      "gitRev": null
+    },
+    "ASM_ABERTA::vereda-site::ASM-003": {
+      "codigo": "ASM_ABERTA",
+      "feature": "vereda-site",
+      "ref": "ASM-003",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:48.741Z",
+      "ultimaVez": "2026-12-21T16:18:48.741Z",
+      "gitRev": null
+    },
+    "Q_ABERTA::vereda-site::Q-001": {
+      "codigo": "Q_ABERTA",
+      "feature": "vereda-site",
+      "ref": "Q-001",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T16:18:48.741Z",
+      "ultimaVez": "2026-12-21T16:18:48.741Z",
+      "gitRev": null
+    }
+  }
+}
