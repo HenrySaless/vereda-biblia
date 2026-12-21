@@ -29,9 +29,32 @@ export class BibleApiValidationError extends Error {
   }
 }
 
-const MAX_CACHE_ENTRIES = 200;
-const EXTERNAL_TIMEOUT_MS = 3500;
+const MAX_CACHE_ENTRIES = 400;
+const EXTERNAL_TIMEOUT_MS = 6500;
 const passageCache = new Map<string, BiblePassageResult>();
+
+const BOLLS_TRANSLATION_MAP: Record<BibleVersion, string> = {
+  NVI: "NVT",
+  NAA: "NAA",
+  NAC: "ALM21",
+  KJA: "KJA",
+};
+
+function cleanVerseHtml(raw: string): string {
+  return raw
+    .replace(/<sup[^>]*>[\s\S]*?<\/sup>/gi, "")
+    .replace(/<S>[\s\S]*?<\/S>/gi, "")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 export function clearBibleApiCache(): void {
   passageCache.clear();
@@ -91,13 +114,16 @@ function isExternalNetworkDisabled(env: NodeJS.ProcessEnv): boolean {
 
 function normalizeExternalVerses(payload: unknown): BibleVerse[] | null {
   if (!payload || typeof payload !== "object") return null;
-  const obj = payload as Record<string, unknown>;
 
-  const rawList = Array.isArray(obj.verses)
-    ? obj.verses
-    : obj.passage && typeof obj.passage === "object" && Array.isArray((obj.passage as Record<string, unknown>).verses)
-      ? ((obj.passage as Record<string, unknown>).verses as unknown[])
-      : null;
+  const rawList = Array.isArray(payload)
+    ? payload
+    : Array.isArray((payload as Record<string, unknown>).verses)
+      ? ((payload as Record<string, unknown>).verses as unknown[])
+      : (payload as Record<string, unknown>).passage &&
+          typeof (payload as Record<string, unknown>).passage === "object" &&
+          Array.isArray(((payload as Record<string, unknown>).passage as Record<string, unknown>).verses)
+        ? (((payload as Record<string, unknown>).passage as Record<string, unknown>).verses as unknown[])
+        : null;
 
   if (!rawList || rawList.length === 0) return null;
 
@@ -106,13 +132,67 @@ function normalizeExternalVerses(payload: unknown): BibleVerse[] | null {
     if (!item || typeof item !== "object") continue;
     const row = item as Record<string, unknown>;
     const num = Number(row.number ?? row.verse);
-    const text = typeof row.text === "string" ? row.text.trim() : "";
+    const text = typeof row.text === "string" ? cleanVerseHtml(row.text) : "";
     if (Number.isInteger(num) && num > 0 && text.length > 0) {
       verses.push({ number: num, text });
     }
   }
 
   return verses.length > 0 ? verses : null;
+}
+
+async function fetchJsonWithTimeout(
+  url: string,
+  headers: Record<string, string>,
+): Promise<unknown | null> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), EXTERNAL_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, {
+      method: "GET",
+      headers,
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as unknown;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function tryFetchBollsPassage(
+  version: BibleVersion,
+  bookMeta: BibleBook,
+  chapter: number,
+): Promise<BiblePassage | null> {
+  const bollsCode = BOLLS_TRANSLATION_MAP[version];
+  const headers = {
+    Accept: "application/json",
+    "User-Agent": "VeredaBiblia/1.0",
+  };
+
+  const candidates = bollsCode === "NAA" ? ["NAA"] : [bollsCode, "NAA"];
+  for (const code of candidates) {
+    const url = `https://bolls.life/get-text/${encodeURIComponent(code)}/${bookMeta.order}/${chapter}/`;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const json = await fetchJsonWithTimeout(url, headers);
+      const verses = normalizeExternalVerses(json);
+      if (verses) {
+        return {
+          version,
+          book: bookMeta.id,
+          bookName: bookMeta.name,
+          chapter,
+          totalChapters: bookMeta.chapters,
+          verses,
+        };
+      }
+    }
+  }
+
+  return null;
 }
 
 async function tryFetchExternalPassage(
@@ -129,29 +209,6 @@ async function tryFetchExternalPassage(
   const configuredUrl = env.BIBLE_API_URL?.trim() || "";
   const token = env.BIBLE_API_TOKEN?.trim() || "";
 
-  let requestUrl = "";
-  if (provider === "abibliadigital") {
-    if (version !== "NVI") return null;
-    const base = (configuredUrl || "https://www.abibliadigital.com.br/api").replace(/\/+$/, "");
-    requestUrl = `${base}/verses/nvi/${encodeURIComponent(bookMeta.id)}/${chapter}`;
-  } else if (provider === "custom" || (provider === "auto" && configuredUrl)) {
-    if (!configuredUrl) return null;
-    const cleanBase = configuredUrl.replace(/\/+$/, "");
-    if (cleanBase.includes("abibliadigital")) {
-      if (version !== "NVI") return null;
-      requestUrl = `${cleanBase}/verses/nvi/${encodeURIComponent(bookMeta.id)}/${chapter}`;
-    } else {
-      const search = new URLSearchParams({
-        version,
-        book: bookMeta.id,
-        chapter: String(chapter),
-      });
-      requestUrl = `${cleanBase}/passage?${search.toString()}`;
-    }
-  } else {
-    return null;
-  }
-
   const headers: Record<string, string> = {
     Accept: "application/json",
   };
@@ -159,34 +216,35 @@ async function tryFetchExternalPassage(
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), EXTERNAL_TIMEOUT_MS);
-
-  try {
-    const res = await fetch(requestUrl, {
-      method: "GET",
-      headers,
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-
-    const json = (await res.json()) as unknown;
-    const verses = normalizeExternalVerses(json);
-    if (!verses) return null;
-
-    return {
-      version,
-      book: bookMeta.id,
-      bookName: bookMeta.name,
-      chapter,
-      totalChapters: bookMeta.chapters,
-      verses,
-    };
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timeout);
+  if (provider === "abibliadigital") {
+    if (version === "NVI") {
+      const base = (configuredUrl || "https://www.abibliadigital.com.br/api").replace(/\/+$/, "");
+      const url = `${base}/verses/nvi/${encodeURIComponent(bookMeta.id)}/${chapter}`;
+      const json = await fetchJsonWithTimeout(url, headers);
+      const verses = normalizeExternalVerses(json);
+      if (verses) {
+        return { version, book: bookMeta.id, bookName: bookMeta.name, chapter, totalChapters: bookMeta.chapters, verses };
+      }
+    }
+    return tryFetchBollsPassage(version, bookMeta, chapter);
   }
+
+  if (provider === "custom" || (provider === "auto" && configuredUrl)) {
+    if (configuredUrl) {
+      const cleanBase = configuredUrl.replace(/\/+$/, "");
+      const requestUrl = cleanBase.includes("abibliadigital")
+        ? `${cleanBase}/verses/nvi/${encodeURIComponent(bookMeta.id)}/${chapter}`
+        : `${cleanBase}/passage?${new URLSearchParams({ version, book: bookMeta.id, chapter: String(chapter) }).toString()}`;
+      const json = await fetchJsonWithTimeout(requestUrl, headers);
+      const verses = normalizeExternalVerses(json);
+      if (verses) {
+        return { version, book: bookMeta.id, bookName: bookMeta.name, chapter, totalChapters: bookMeta.chapters, verses };
+      }
+    }
+    if (provider === "custom") return null;
+  }
+
+  return tryFetchBollsPassage(version, bookMeta, chapter);
 }
 
 function buildSummaryPassage(
