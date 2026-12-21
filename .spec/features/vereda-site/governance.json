@@ -8,9 +8,9 @@
     "summary": "Projeto novo (sem domínios ou PRDs/ADRs anteriores). Constituicao base verificada (P-001 e P-002); sem segredos em código, AMAZON_TAG via variável de ambiente, links de afiliado marcados com rel=sponsored e aviso explícito.",
     "reviewer": "Antigravity (sessão 46a91474-c3dd-4d8d-8e06-b24f4c92178e)",
     "conflicts": [],
-    "fingerprint": "cc5e16625d0636b0df4da9fe0c1f93da424ee34964aaa5da0e3fbcf6a345e225",
-    "ownFingerprint": "cc5e16625d0636b0df4da9fe0c1f93da424ee34964aaa5da0e3fbcf6a345e225",
-    "reviewedAt": "2026-12-21T16:19:07.347Z",
+    "fingerprint": "cbf56dcb09e6d725d28bbde05e4ab5c40d7e48ea2c77cc69491a1dc69c11135f",
+    "ownFingerprint": "cbf56dcb09e6d725d28bbde05e4ab5c40d7e48ea2c77cc69491a1dc69c11135f",
+    "reviewedAt": "2026-12-21T18:34:50.772Z",
     "documents": [
       ".spec/features/vereda-site/prd.md",
       ".spec/features/vereda-site/adr.md",

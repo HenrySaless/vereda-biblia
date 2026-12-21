@@ -26,17 +26,27 @@ export function BiblesDirectory({ items }: { items: BibleResource[] }) {
                 href={b.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-gold/70 underline-offset-4 hover:decoration-2"
+                className="group inline-flex items-baseline gap-1.5 underline decoration-gold/75 underline-offset-4 hover:decoration-2"
               >
-                {b.name}
+                <span>{b.name}</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  className="size-3.5 shrink-0 text-gold transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden
+                >
+                  <path d="M5 11 11 5M6 5h5v5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </a>
             </h2>
             <span className="text-xs text-muted">{b.maker}</span>
           </div>
 
-          <div className="mt-2.5 flex flex-wrap gap-1.5 text-xs">
-            <span className="rounded-full border border-sage/70 px-2.5 py-0.5 font-medium text-foreground/85">Gratuito</span>
-            <span className="rounded-full border border-line px-2.5 py-0.5 text-muted">{b.tradition}</span>
+          <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
+            <span className="rounded-full border border-sage/80 bg-sage/12 px-2.5 py-0.5 font-medium text-foreground/85">Gratuito</span>
+            <span className="rounded-full border border-line bg-background px-2.5 py-0.5 text-muted">{b.tradition}</span>
             {b.platforms.map((p) => (
               <span key={p} className="rounded-full bg-foreground/[0.06] px-2.5 py-0.5 text-foreground/80">
                 {p}
@@ -51,12 +61,15 @@ export function BiblesDirectory({ items }: { items: BibleResource[] }) {
 
           <p className="mt-3 max-w-2xl leading-relaxed text-foreground/90">{b.description}</p>
           <p className="mt-2 max-w-2xl text-sm text-muted">
-            <strong className="font-medium text-foreground/80">Versões:</strong> {b.versions}
+            <strong className="font-medium text-foreground/85">Versões:</strong> {b.versions}
           </p>
 
-          <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
+          <div className="mt-3 flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-muted">
             {b.features.map((f) => (
-              <span key={f}>• {f}</span>
+              <span key={f} className="inline-flex items-center gap-1.5">
+                <span className="size-1 rounded-full bg-gold" aria-hidden />
+                {f}
+              </span>
             ))}
           </div>
         </article>

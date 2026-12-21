@@ -1,43 +1,55 @@
 import Link from "next/link";
 import { NAV, SITE } from "../lib/site.ts";
-import { LogoMark } from "./Logo.tsx";
+import { BrandArcSvg, LogoMark } from "./Logo.tsx";
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-ink text-paper grain">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.2fr_1fr_1fr]">
-        <div>
-          <div className="flex items-center gap-3">
-            <LogoMark className="h-9 w-auto text-paper" road="var(--color-ink)" />
-            <div>
-              <p className="font-serif text-2xl font-semibold leading-none">{SITE.name}</p>
-              <p className="mt-1 text-sm text-paper/70">{SITE.tagline}</p>
+    <footer className="hero-atmosphere grain mt-28 border-t border-gold/20 text-paper">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+        <div className="grid gap-10 md:grid-cols-[1.25fr_0.9fr_1.15fr]">
+          <div>
+            <div className="flex items-center gap-3">
+              <LogoMark className="h-9 w-auto text-paper" road="var(--color-ink)" />
+              <div>
+                <p className="font-serif text-2xl font-semibold leading-none">{SITE.name}</p>
+                <p className="mt-1 text-sm text-paper/70">{SITE.tagline}</p>
+              </div>
             </div>
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-paper/75">
+              Curadoria aberta e gratuita para ler e entender a Bíblia, pensada para cristãos de todas as tradições.
+            </p>
           </div>
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-paper/70">
-            Curadoria aberta e gratuita para ler e entender a Bíblia, pensada para cristãos de todas as tradições.
-          </p>
+          <nav aria-label="Rodapé">
+            <ul className="grid gap-2.5 text-sm">
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="editorial-link inline-block text-paper/82 hover:text-gold">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="space-y-3 text-sm leading-relaxed text-paper/75">
+            <p>
+              Alguns links da página de Livros são de afiliado da Amazon: se você comprar por eles, o Vereda recebe uma pequena
+              comissão, sem custo extra para você.
+            </p>
+            <p>Sem cookies de rastreamento. O código é aberto.</p>
+            <a
+              href={SITE.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link inline-block text-paper/90 decoration-gold hover:text-gold"
+            >
+              Código no GitHub
+            </a>
+          </div>
         </div>
-        <nav aria-label="Rodapé">
-          <ul className="grid gap-2 text-sm">
-            {NAV.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="text-paper/80 hover:text-gold">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="space-y-3 text-sm leading-relaxed text-paper/70">
-          <p>
-            Alguns links da página de Livros são de afiliado da Amazon: se você comprar por eles, o Vereda recebe uma pequena
-            comissão, sem custo extra para você.
-          </p>
-          <p>Sem cookies de rastreamento. O código é aberto.</p>
-          <a href={SITE.repo} className="inline-block text-paper/80 underline decoration-gold/60 underline-offset-4 hover:text-gold">
-            Código no GitHub
-          </a>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-paper/15 pt-8 sm:flex-row">
+          <BrandArcSvg className="h-auto w-32 opacity-70" />
+          <p className="text-xs tracking-[0.18em] text-paper/55 uppercase">Conhecimento · Fé · Aprendizado</p>
         </div>
       </div>
     </footer>

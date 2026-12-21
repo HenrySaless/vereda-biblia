@@ -7,7 +7,7 @@
 ## T-001 — Base do projeto, layout e identidade visual [concluida]
 
 - Refs: US-001, AC-001
-- Arquivos: src/app/layout.tsx, src/app/globals.css, src/app/page.tsx, src/app/not-found.tsx, src/components/Header.tsx, src/components/Footer.tsx, src/components/Logo.tsx, src/components/ThemeToggle.tsx, src/components/DailyInsight.tsx, src/components/ui.tsx, src/lib/site.ts, src/lib/types.ts, src/app/icon.svg
+- Arquivos: src/app/layout.tsx, src/app/globals.css, src/app/page.tsx, src/app/not-found.tsx, src/components/Header.tsx, src/components/Footer.tsx, src/components/Logo.tsx, src/components/ThemeToggle.tsx, src/components/DailyInsight.tsx, src/components/MotionPrimitives.tsx, src/components/ui.tsx, src/lib/site.ts, src/lib/types.ts, src/app/icon.svg
 - Notas: Next.js App Router + Tailwind v4; Source Serif 4 + Inter; paleta Vereda.
 
 ## T-002 — Dados e página de Bíblias grátis [concluida]
@@ -18,7 +18,7 @@
 ## T-003 — Linha do tempo histórica [concluida]
 
 - Refs: US-003, AC-004
-- Arquivos: src/data/eras.ts, src/app/contexto/page.tsx
+- Arquivos: src/data/eras.ts, src/app/contexto/page.tsx, src/components/TimelineStory.tsx
 
 ## T-004 — Curiosidades e páginas de detalhe [concluida]
 
