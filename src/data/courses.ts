@@ -15,6 +15,8 @@ export const courses: Course[] = [
     access: "Aberto; vídeos e apostilas para baixar.",
     description:
       "Organização sem fins lucrativos que oferece um currículo completo de seminário, dublado em português: Antigo e Novo Testamento, teologia, hermenêutica.",
+    stageOrder: 5,
+    prerequisites: ["Leitura panorâmica da Bíblia", "Princípios básicos de hermenêutica"],
   },
   {
     id: "biblicaltraining",
@@ -30,6 +32,8 @@ export const courses: Course[] = [
     access: "Gratuito com cadastro.",
     description:
       "Centenas de aulas de professores de seminários reconhecidos (Bill Mounce, Craig Blomberg, Douglas Stuart e outros), da introdução ao nível de mestrado.",
+    stageOrder: 2,
+    prerequisites: ["Hábito de leitura bíblica contínua"],
   },
   {
     id: "mounce-greek",
@@ -44,6 +48,8 @@ export const courses: Course[] = [
     certificate: "Sem certificado",
     access: "Gratuito com cadastro.",
     description: "Grego do Novo Testamento com o autor da gramática mais usada nos seminários de língua inglesa.",
+    stageOrder: 6,
+    prerequisites: ["Panorama do Novo Testamento", "Noções de hermenêutica"],
   },
   {
     id: "daily-dose-greek",
@@ -58,6 +64,8 @@ export const courses: Course[] = [
     certificate: "Sem certificado",
     access: "Aberto, sem cadastro.",
     description: "Vídeos de 2 minutos traduzindo um versículo do grego por dia, para quem já começou a estudar e não quer esquecer.",
+    stageOrder: 6,
+    prerequisites: ["Introdução ao grego koiné (Basics of Biblical Greek)"],
   },
   {
     id: "daily-dose-hebrew",
@@ -72,6 +80,8 @@ export const courses: Course[] = [
     certificate: "Sem certificado",
     access: "Aberto, sem cadastro.",
     description: "O mesmo formato do Daily Dose of Greek, com o hebraico do Antigo Testamento.",
+    stageOrder: 6,
+    prerequisites: ["Panorama do Antigo Testamento", "Noções iniciais do alfabeto hebraico"],
   },
   {
     id: "yale-ot",
@@ -87,6 +97,8 @@ export const courses: Course[] = [
     access: "Aberto, sem cadastro.",
     description:
       "Curso universitário completo gravado em Yale, com transcrições. Abordagem acadêmica e histórica; bom para entender o contexto do Antigo Oriente.",
+    stageOrder: 2,
+    prerequisites: ["Visão geral do enredo bíblico"],
   },
   {
     id: "yale-nt",
@@ -102,6 +114,8 @@ export const courses: Course[] = [
     access: "Aberto, sem cadastro.",
     description:
       "Curso de Yale sobre o mundo greco-romano e a formação do Novo Testamento. Perspectiva acadêmica secular, útil para conhecer o debate histórico.",
+    stageOrder: 3,
+    prerequisites: ["Panorama do Antigo Testamento e período intertestamentário"],
   },
   {
     id: "harvardx-scriptures",
@@ -116,6 +130,8 @@ export const courses: Course[] = [
     certificate: "Certificado pago opcional",
     access: "Modo ouvinte gratuito no edX.",
     description: "Como diferentes comunidades cristãs leram as Escrituras ao longo da história.",
+    stageOrder: 1,
+    prerequisites: ["Nenhum pré-requisito prévio"],
   },
   {
     id: "bibleproject-classroom",
@@ -130,6 +146,8 @@ export const courses: Course[] = [
     certificate: "Sem certificado",
     access: "Gratuito com cadastro.",
     description: "Aulas em formato de seminário sobre como ler a Bíblia como uma história unificada, com o estudioso Tim Mackie.",
+    stageOrder: 4,
+    prerequisites: ["Leitura introdutória de Gênesis e dos Evangelhos"],
   },
   {
     id: "bibleproject-pt",
@@ -144,6 +162,8 @@ export const courses: Course[] = [
     certificate: "Sem certificado",
     access: "Aberto, sem cadastro.",
     description: "Vídeos animados sobre cada livro da Bíblia e temas como aliança, santidade e justiça. Ótimo primeiro passo.",
+    stageOrder: 1,
+    prerequisites: ["Nenhum pré-requisito prévio"],
   },
   {
     id: "covenant-worldwide",
@@ -158,6 +178,8 @@ export const courses: Course[] = [
     certificate: "Sem certificado",
     access: "Gratuito com cadastro.",
     description: "Aulas gravadas de disciplinas do mestrado em divindade: teologia, Antigo e Novo Testamento, história da igreja.",
+    stageOrder: 5,
+    prerequisites: ["Hermenêutica bíblica", "Panorama do AT e NT"],
   },
   {
     id: "tgc-courses",
@@ -172,6 +194,8 @@ export const courses: Course[] = [
     certificate: "Sem certificado",
     access: "Gratuito com cadastro.",
     description: "Cursos curtos sobre doutrina, livros da Bíblia e vida cristã, com professores de vários seminários.",
+    stageOrder: 5,
+    prerequisites: ["Fundamentos da leitura bíblica"],
   },
   {
     id: "ryan-reeves",
@@ -186,6 +210,8 @@ export const courses: Course[] = [
     certificate: "Sem certificado",
     access: "Aberto, sem cadastro.",
     description: "Professor de seminário que explica a história da igreja dos pais apostólicos à Reforma em vídeos curtos e claros.",
+    stageOrder: 5,
+    prerequisites: ["Leitura de Atos dos Apóstolos"],
   },
   {
     id: "defenders",
@@ -200,6 +226,8 @@ export const courses: Course[] = [
     certificate: "Sem certificado",
     access: "Aberto, sem cadastro.",
     description: "Uma classe de doutrina cristã completa, com ênfase nos argumentos a favor da fé, por um dos filósofos cristãos mais conhecidos.",
+    stageOrder: 6,
+    prerequisites: ["Base em teologia sistemática", "Leitura dos Evangelhos"],
   },
   {
     id: "christian-history",
@@ -214,5 +242,58 @@ export const courses: Course[] = [
     certificate: "Sem certificado",
     access: "Edições completas abertas no site.",
     description: "Mais de 100 edições temáticas sobre personagens e períodos da história cristã, escritas por historiadores.",
+    stageOrder: 5,
+    prerequisites: ["Nenhum pré-requisito prévio"],
+  },
+  {
+    id: "jesuscopy-discipulado",
+    title: "Formação Discipulado e Vida Cristã (JesusCopy)",
+    provider: "JesusCopy (Douglas Gonçalves)",
+    url: "https://www.youtube.com/@JesusCopy",
+    area: "Novo Testamento",
+    language: "Português",
+    level: "Iniciante",
+    type: "Ministerial",
+    formats: ["Vídeos"],
+    certificate: "Sem certificado",
+    access: "Aulas e séries abertas no canal oficial do JesusCopy.",
+    description:
+      "Ensinamentos e séries práticas sobre ser uma cópia de Jesus na geração atual: vida devocional, santidade, caráter de Cristo, leitura dos Evangelhos e discipulado no cotidiano.",
+    stageOrder: 3,
+    prerequisites: ["Leitura introdutória de um Evangelho (Marcos ou João)"],
+  },
+  {
+    id: "jesuscopy-escola-reino",
+    title: "Ensinamentos JesusCopy: Espírito Santo, Missão e Cultura",
+    provider: "JesusCopy / Escola JesusCopy",
+    url: "https://jesuscopy.com/",
+    area: "Hermenêutica",
+    language: "Português",
+    level: "Intermediário",
+    type: "Ministerial",
+    formats: ["Vídeos", "Texto"],
+    certificate: "Sem certificado",
+    access: "Conteúdos abertos e trilhas gratuitas no portal e YouTube JesusCopy.",
+    description:
+      "Estudos bíblicos aplicados à cosmovisão cristã, vida no Espírito, oração e aplicação fiel das Escrituras aos dilemas da cultura contemporânea.",
+    stageOrder: 4,
+    prerequisites: ["Fundamentos da leitura bíblica", "Leitura dos Evangelhos e Atos"],
+  },
+  {
+    id: "jesuscopy-panorama-fe",
+    title: "Fundamentos da Fé e Leitura Bíblica Prática",
+    provider: "JesusCopy",
+    url: "https://www.youtube.com/@JesusCopy/playlists",
+    area: "Panorama bíblico",
+    language: "Português",
+    level: "Iniciante",
+    type: "Ministerial",
+    formats: ["Vídeos"],
+    certificate: "Sem certificado",
+    access: "Playlists abertas no YouTube, sem cadastro.",
+    description:
+      "Série introdutória para novos convertidos e jovens cristãos criarem constância na leitura da Palavra, oração e vivência da fé em comunidade.",
+    stageOrder: 1,
+    prerequisites: ["Nenhum pré-requisito prévio"],
   },
 ];

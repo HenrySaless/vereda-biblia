@@ -186,7 +186,90 @@ export const insights: Insight[] = [
     consensus: "Consenso",
     tags: ["Cânon", "História do texto", "Denominações"],
   },
+  {
+    slug: "batismo-no-espirito-santo-e-dons",
+    question: "Por que a teologia pentecostal distingue o batismo no Espírito Santo e a atualidade dos dons?",
+    short:
+      "Na leitura pentecostal — vivida em igrejas como a Bola de Neve Church e ensinada pelo Ap. Rina — o Espírito Santo não apenas regenera o cristão, mas o reveste de poder para testemunho e opera hoje com os mesmos dons descritos em Atos e 1 Coríntios.",
+    body: [
+      "Em Atos 1:8, Jesus promete aos discípulos que receberiam poder ao descer sobre eles o Espírito Santo para serem testemunhas até os confins da terra. Logo depois, em Atos 2:1-4, o derramamento no Pentecostes inaugura a igreja missionária com sinais, ousadia na pregação e manifestações espirituais.",
+      "Na teologia pentecostal, há distinção funcional entre a habitação do Espírito no novo nascimento (Romanos 8:9) e o revestimento de poder para serviço e testemunho (Atos 2:4; 8:14-17; 19:1-6). Paulo instrui a igreja de Corinto a desejar com zelo os dons espirituais — sabedoria, ciência, fé, curas, milagres, profecia, discernimento e línguas (1 Coríntios 12:1-11) — sempre com amor e para edificação do corpo (1 Coríntios 14:1-25).",
+      "Na metodologia pastoral da Bola de Neve Church e nos ensinamentos do Ap. Rina, a busca pela plenitude do Espírito caminha lado a lado com submissão às Escrituras e ordem no culto: o dom genuíno glorifica a Jesus, fortalece o caráter do discípulo e impulsiona a evangelização. Entre cristãos cessacionistas e continuístas há debate histórico sobre a continuidade de alguns dons extraordinários, razão pela qual o tema é classificado como debatido no conjunto das tradições.",
+    ],
+    references: ["Atos 1:8", "Atos 2:1-4", "Atos 8:14-17", "1 Coríntios 12:1-11", "1 Coríntios 14:1-25", "1 Tessalonicenses 5:19-21"],
+    consensus: "Debatido",
+    tags: ["Pentecostalismo", "Espírito Santo", "Bola de Neve", "Dons espirituais"],
+    related: ["cultura-tribos-e-evangelho", "cura-jejum-e-oracao-de-fe"],
+  },
+  {
+    slug: "cultura-tribos-e-evangelho",
+    question: "Por que alcançar culturas e tribos urbanas sem relativizar a Palavra tem base bíblica?",
+    short:
+      "Paulo adotou a linguagem de judeus e gregos para ganhar pessoas sem negociar o Evangelho (1 Coríntios 9:19-23; Atos 17:22-31). Essa é a raiz bíblica da abordagem da Bola de Neve Church / Ap. Rina para dialogar com tribos urbanas.",
+    body: [
+      "Em 1 Coríntios 9:19-23, o apóstolo Paulo explica sua estratégia missionária: fez-se tudo para com todos, a fim de salvar alguns. Em Atenas (Atos 17:22-31), ele observa a cultura local, cita poetas gregos e parte do altar ao 'Deus desconhecido' para anunciar a ressurreição de Cristo e o chamado universal ao arrependimento.",
+      "Essa distinção entre forma cultural e conteúdo inegociável da Escritura é central na metodologia da Bola de Neve Church, iniciada pelo Ap. Rina com foco em surfistas, skatistas e jovens afastados do ambiente religioso convencional. Ao remover barreiras estilísticas desnecessárias — na música, na vestimenta e na linguagem —, a igreja abre portas mantendo a pregação firme sobre pecado, cruz, santidade e novo nascimento.",
+      "Ensinamentos compatíveis no movimento pentecostal contemporâneo e no JesusCopy reforçam o mesmo equilíbrio de Romanos 12:2: aproximar-se da cultura com amor para servi-la e evangelizá-la, sem jamais se amoldar aos valores contrários ao Reino de Deus.",
+    ],
+    references: ["1 Coríntios 9:19-23", "Atos 17:22-31", "Romanos 12:1-2", "Colossenses 4:5-6"],
+    consensus: "Amplamente aceito",
+    tags: ["Pentecostalismo", "Bola de Neve", "Ap. Rina", "Cultura e Missão"],
+    related: ["batismo-no-espirito-santo-e-dons", "vida-no-altar-e-discipulado"],
+  },
+  {
+    slug: "vida-no-altar-e-discipulado",
+    question: "O que significa 'vida no altar' e por que o discipulado exige entrega diária?",
+    short:
+      "Romanos 12:1-2 chama o cristão a oferecer o próprio corpo como sacrifício vivo. Nos ensinamentos do Ap. Rina (Bola de Neve) e do JesusCopy, a fé não se limita ao culto semanal, mas transforma caráter, escolhas e relacionamentos.",
+    body: [
+      "Em Romanos 12:1-2, Paulo usa a linguagem do templo para descrever a resposta à misericórdia de Deus: apresentar a vida inteira como sacrifício vivo, santo e agradável, renovando a mente pela Palavra. Jesus já havia estabelecido o mesmo padrão em Mateus 16:24: negar a si mesmo, tomar a cruz a cada dia e segui-lo.",
+      "Nos ensinamentos do Ap. Rina sobre 'vida no altar', a consagração cristã significa manter o coração rendido diante de Deus nas áreas práticas — família, trabalho, finanças, sexualidade e serviço na igreja local (incluindo o cuidado mútuo em células). Não há separação entre vida espiritual e vida comum.",
+      "Essa visão converge diretamente com a proposta do JesusCopy: o discípulo não é um espectador de eventos, mas alguém formado no relacionamento com Cristo, na prestação de contas comunitária e na obediência alegre às Escrituras.",
+    ],
+    references: ["Romanos 12:1-2", "Mateus 16:24", "Lucas 9:23", "2 Timóteo 2:2"],
+    consensus: "Consenso",
+    tags: ["Pentecostalismo", "Bola de Neve", "Ap. Rina", "Discipulado", "JesusCopy"],
+    related: ["copia-de-jesus-na-geracao-atual", "cultura-tribos-e-evangelho"],
+  },
+  {
+    slug: "copia-de-jesus-na-geracao-atual",
+    question: "Por que o JesusCopy enfatiza ser uma 'cópia de Jesus' em vez de apenas admirador?",
+    short:
+      "Em 1 Coríntios 11:1 e 1 João 2:6, o Novo Testamento convoca o cristão a andar como Jesus andou. O JesusCopy traduz esse chamado bíblico para a linguagem da geração atual: imitar Cristo em caráter, santidade e compaixão.",
+    body: [
+      "Quando Paulo escreve 'Sejam meus imitadores, como eu sou de Cristo' (1 Coríntios 11:1) e João afirma que 'aquele que diz que permanece nele, esse deve também andar assim como ele andou' (1 João 2:6), o padrão bíblico para o discípulo fica claro: seguir Jesus é reproduzir Seu estilo de vida pelo poder do Espírito Santo.",
+      "O ministério e os livros do JesusCopy (como os ensinamentos de Douglas Gonçalves) popularizaram essa expressão em português justamente para confrontar o cristianismo superficial — de quem admira as bênçãos de Jesus como um fã, mas evita a obediência, o serviço e a cruz.",
+      "Em plena sintonia com a pregação pentecostal e o discipulado prático da Bola de Neve Church, ser uma cópia de Jesus une paixão pela presença de Deus, fidelidade bíblica, vida de oração e amor concreto pelo próximo.",
+    ],
+    references: ["1 Coríntios 11:1", "1 João 2:6", "Filipenses 2:5-8", "João 13:14-15"],
+    consensus: "Consenso",
+    tags: ["JesusCopy", "Discipulado", "Vida cristã", "Pentecostalismo"],
+    related: ["vida-no-altar-e-discipulado", "lava-pes"],
+  },
+  {
+    slug: "cura-jejum-e-oracao-de-fe",
+    question: "Como a teologia pentecostal compreende a oração de fé, a cura divina e o jejum?",
+    short:
+      "Tiago 5:14-16 e Mateus 6:16-18 apresentam a oração fervorosa, a unção com óleo e o jejum como práticas reais da igreja. A teologia pentecostal crê na soberania e na compaixão de Deus para curar hoje.",
+    body: [
+      "Em Tiago 5:14-16, a igreja é instruída a chamar os presbíteros para orar pelos enfermos, ungindo-os com óleo em nome do Senhor, porque 'a oração feita com fé curará o doente'. Da mesma forma, Marcos 16:17-18 associa sinais e imposição de mãos à missão dos que creem.",
+      "Já no Sermão do Monte (Mateus 6:16-18), Jesus assume que Seus discípulos jejuam — 'quando jejuarem' — orientando que a prática seja feita em secreto diante do Pai, não para exibição religiosa. Em Atos 13:2-3, a igreja de Antioquia busca a direção do Espírito por meio de adoração e jejum antes de enviar missionários.",
+      "Na prática pentecostal clássica e contemporânea, incluindo igrejas como a Bola de Neve Church, cura, jejum e oração de fé não são fórmulas mágicas para controlar Deus, mas atos de dependência humilde da Sua graça e soberania. Como há diferentes ênfases denominacionais sobre o modo como esses sinais operam hoje, o ponto é tratado como debatido entre tradições cristãs.",
+    ],
+    references: ["Tiago 5:14-16", "Marcos 16:17-18", "Mateus 6:16-18", "Atos 13:2-3"],
+    consensus: "Debatido",
+    tags: ["Pentecostalismo", "Oração", "Jejum", "Bola de Neve"],
+    related: ["batismo-no-espirito-santo-e-dons", "vida-no-altar-e-discipulado"],
+  },
 ];
+
+export const pentecostalSlugs = new Set([
+  "batismo-no-espirito-santo-e-dons",
+  "cultura-tribos-e-evangelho",
+  "vida-no-altar-e-discipulado",
+  "copia-de-jesus-na-geracao-atual",
+  "cura-jejum-e-oracao-de-fe",
+]);
 
 export function getInsight(slug: string): Insight | undefined {
   return insights.find((i) => i.slug === slug);

@@ -2,9 +2,23 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { buildIndex, search } from "../lib/search.ts";
+import { buildIndex, search, type SearchKind } from "../lib/search.ts";
 
-const suggestions = ["galo", "C.S. Lewis", "grego", "YouVersion", "samaritanos", "Yale"];
+const suggestions = ["galo", "JesusCopy", "Dunamis", "C.S. Lewis", "célula", "devocional"];
+
+const KIND_BADGE_CLASS: Record<SearchKind, string> = {
+  Curiosidade: "border-gold/60 bg-gold/12 text-foreground",
+  Bíblia: "border-sage/70 bg-sage/15 text-foreground",
+  Época: "border-line bg-background text-muted",
+  Curso: "border-sage/70 bg-sage/12 text-foreground",
+  Livro: "border-gold/55 bg-gold/10 text-foreground",
+  Pregação: "border-clay/60 bg-clay/12 text-foreground",
+  Devocional: "border-sage/75 bg-sage/15 text-foreground",
+  Igreja: "border-gold/60 bg-gold/12 text-foreground",
+  Evento: "border-clay/60 bg-clay/12 text-foreground",
+  Comunidade: "border-gold/75 bg-gold/18 text-foreground",
+  Página: "border-line bg-surface text-muted",
+};
 
 export function SearchDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -87,7 +101,7 @@ export function SearchDialog() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onInputKey}
-            placeholder="Busque por galo, Paulo, grego, C.S. Lewis…"
+            placeholder="Busque por galo, JesusCopy, célula, Dunamis, C.S. Lewis…"
             autoComplete="off"
             className="w-full bg-transparent font-serif text-xl placeholder:text-muted focus:outline-none"
           />
@@ -115,7 +129,9 @@ export function SearchDialog() {
         <div className="max-h-[60vh] overflow-y-auto p-3">
           {query.trim() === "" ? (
             <div className="px-2 py-4">
-              <p className="text-sm text-muted">Busque em Bíblias grátis, curiosidades, épocas históricas, cursos e livros.</p>
+              <p className="text-sm text-muted">
+                Busque em Bíblia e leitura, devocional, curiosidades, comunidade, cursos, pregações, livros, igrejas e eventos.
+              </p>
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <span className="text-xs text-muted">Sugestões:</span>
                 {suggestions.map((s) => (
@@ -135,12 +151,12 @@ export function SearchDialog() {
             </div>
           ) : results.length === 0 ? (
             <p className="px-3 py-8 text-center text-sm text-muted">
-              Nada encontrado para “{query}”. Tente outra palavra, um livro bíblico ou um autor.
+              Nada encontrado para “{query}”. Tente outra palavra, um livro bíblico, uma igreja ou um autor.
             </p>
           ) : (
             <ul role="listbox" aria-label="Resultados" className="space-y-0.5">
               {results.map((r, i) => (
-                <li key={r.section + r.href + r.title} role="option" aria-selected={i === active}>
+                <li key={`${r.kind}-${r.section}-${r.href}-${r.title}`} role="option" aria-selected={i === active}>
                   <Link
                     href={r.href}
                     onClick={close}
@@ -151,12 +167,19 @@ export function SearchDialog() {
                       i === active ? "bg-surface shadow-[inset_0_0_0_1px_var(--line)]" : ""
                     }`}
                   >
-                    <div>
-                      <span className="block text-[15px] font-medium">{r.title}</span>
-                      <span className="text-xs text-muted">
-                        {r.section}
-                        {r.external ? " · abre fora do site" : ""}
-                      </span>
+                    <div className="min-w-0">
+                      <span className="block truncate text-[15px] font-medium">{r.title}</span>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
+                        <span
+                          className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${KIND_BADGE_CLASS[r.kind]}`}
+                        >
+                          {r.kind}
+                        </span>
+                        <span>
+                          {r.section}
+                          {r.external ? " · abre fora do site" : ""}
+                        </span>
+                      </div>
                     </div>
                     <svg
                       viewBox="0 0 16 16"

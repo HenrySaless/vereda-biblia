@@ -1,11 +1,11 @@
 {
   "feature": "vereda-site",
-  "timestamp": "2026-12-21T18:34:52.712Z",
-  "gitRev": "a1e36dc",
+  "timestamp": "2026-12-21T19:56:30.156Z",
+  "gitRev": "67fd89a",
   "command": "node --test --test-reporter=tap tests/vereda-site.test.ts",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 12,
+  "testsParsed": 26,
   "results": {
     "AC-001": {
       "status": "pass",
@@ -65,6 +65,76 @@
     "AC-012": {
       "status": "pass",
       "testName": "@spec:AC-012 Página Sobre explica critérios de curadoria e links de afiliado",
+      "method": "tap"
+    },
+    "AC-013": {
+      "status": "pass",
+      "testName": "@spec:AC-013 Novas rotas na navegação, busca global, HTML pré-renderizado e identidade visual preservada",
+      "method": "tap"
+    },
+    "AC-014": {
+      "status": "pass",
+      "testName": "@spec:AC-014 Persistência pure-TS resolve drivers via variáveis de ambiente e grava atomicamente em arquivo isolado",
+      "method": "tap"
+    },
+    "AC-015": {
+      "status": "pass",
+      "testName": "@spec:AC-015 Comunidade cria perguntas, busca sem acento, registra votos up e valida 3 posicionamentos",
+      "method": "tap"
+    },
+    "AC-016": {
+      "status": "pass",
+      "testName": "@spec:AC-016 Promoção automática da Comunidade para Por quê? exige relevância e frequência mínimas",
+      "method": "tap"
+    },
+    "AC-017": {
+      "status": "pass",
+      "testName": "@spec:AC-017 Página Por quê? traz teologia pentecostal (Bola de Neve / Ap. Rina / JesusCopy) e seção promovida",
+      "method": "tap"
+    },
+    "AC-018": {
+      "status": "pass",
+      "testName": "@spec:AC-018 Leitor bíblico suporta NVI, NAA, NAC e KJA offline com BibleProject Português lado a lado",
+      "method": "tap"
+    },
+    "AC-019": {
+      "status": "pass",
+      "testName": "@spec:AC-019 Grifos de versículo inteiro e palavra específica persistem no banco via variáveis de ambiente",
+      "method": "tap"
+    },
+    "AC-020": {
+      "status": "pass",
+      "testName": "@spec:AC-020 Devocional Clássica oferece 365 dias, ordem cronológica e plano personalizado",
+      "method": "tap"
+    },
+    "AC-021": {
+      "status": "pass",
+      "testName": "@spec:AC-021 Cursos apresentam trilha sequencial estilo facul.dev/cs-curriculum e formações JesusCopy",
+      "method": "tap"
+    },
+    "AC-022": {
+      "status": "pass",
+      "testName": "@spec:AC-022 Grandes Pregações reúne pregações nacionais, internacionais e do JesusCopy",
+      "method": "tap"
+    },
+    "AC-023": {
+      "status": "pass",
+      "testName": "@spec:AC-023 Página de Livros inclui títulos do JesusCopy preservando tag Amazon e rel patrocinado",
+      "method": "tap"
+    },
+    "AC-024": {
+      "status": "pass",
+      "testName": "@spec:AC-024 Apoie o projeto suporta Pix (EMV CRC16-CCITT), PayPal e Stripe via variáveis de ambiente",
+      "method": "tap"
+    },
+    "AC-025": {
+      "status": "pass",
+      "testName": "@spec:AC-025 Igrejas Próximas pagina 5 por vez, ordena por proximidade e filtra estritamente por célula",
+      "method": "tap"
+    },
+    "AC-026": {
+      "status": "pass",
+      "testName": "@spec:AC-026 Eventos Nacionais separa eventos pelas regiões do Brasil e destaca Dunamis",
       "method": "tap"
     }
   },

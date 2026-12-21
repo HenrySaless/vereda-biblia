@@ -239,6 +239,33 @@ export const books: Book[] = [
     why: "Livro curto sobre quem Jesus afirmou ser, pensado para entregar a quem está perguntando.",
     acceptance: "Muito difundido no evangelismo pessoal.",
   },
+  {
+    id: "jesuscopy-revolucao",
+    title: "JesusCopy: A Revolução das Cópias de Jesus",
+    author: "Douglas Gonçalves (JesusCopy)",
+    year: 2015,
+    category: "Vida cristã",
+    why: "Um chamado claro para a geração atual sair do cristianismo superficial e tornar-se uma cópia fiel de Jesus em caráter, serviço, oração e missão.",
+    acceptance: "Amplamente lido por jovens cristãos, células e grupos de discipulado em todo o Brasil.",
+  },
+  {
+    id: "jesuscopy-devocional-365",
+    title: "Devocional JesusCopy: 365 Dias Sendo Uma Cópia de Jesus",
+    author: "Douglas Gonçalves (JesusCopy)",
+    year: 2021,
+    category: "Estudo bíblico",
+    why: "Leituras diárias curtas e práticas conectando o texto bíblico aos hábitos de Jesus no cotidiano, trabalho e relacionamentos.",
+    acceptance: "Usado por novos convertidos e igrejas brasileiras para cultivar constância devocional diária.",
+  },
+  {
+    id: "jesuscopy-vida-altar",
+    title: "O Chamado ao Discipulado Radical (Série JesusCopy)",
+    author: "Douglas Gonçalves e colaboradores JesusCopy",
+    year: 2020,
+    category: "Vida cristã",
+    why: "Reúne princípios práticos de vida no Espírito, renúncia, santidade e engajamento missional para quem deseja seguir Jesus além dos domingos.",
+    acceptance: "Referência recorrente em movimentos juvenis, conferências e comunidades pentecostais e evangélicas no Brasil.",
+  },
 ];
 
 export const bookCategories = [

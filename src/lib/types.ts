@@ -68,6 +68,8 @@ export interface Course {
   certificate: Certificate;
   access: string;
   description: string;
+  stageOrder?: number;
+  prerequisites?: string[];
 }
 
 export type BookCategory =
@@ -95,4 +97,116 @@ export interface SearchEntry {
   href: string;
   external: boolean;
   text: string;
+}
+
+export type DebateStanceType = "agree" | "partial" | "disagree";
+
+export interface DebateStance {
+  id: string;
+  questionId: string;
+  stance: DebateStanceType;
+  explanation?: string;
+  authorName: string;
+  createdAt: string;
+}
+
+export interface DebateQuestion {
+  id: string;
+  slug: string;
+  question: string;
+  context: string;
+  authorName: string;
+  tags: string[];
+  references: string[];
+  upvotes: number;
+  voterIds: string[];
+  stanceCounts: {
+    agree: number;
+    partial: number;
+    disagree: number;
+  };
+  stances: DebateStance[];
+  promoted: boolean;
+  promotedAt?: string;
+  createdAt: string;
+}
+
+export interface CreateQuestionRecord {
+  id?: string;
+  slug?: string;
+  question: string;
+  context?: string;
+  authorName?: string;
+  tags?: string[];
+  references?: string[];
+  upvotes?: number;
+  voterIds?: string[];
+  stanceCounts?: {
+    agree: number;
+    partial: number;
+    disagree: number;
+  };
+  stances?: DebateStance[];
+  promoted?: boolean;
+  promotedAt?: string;
+  createdAt?: string;
+}
+
+export type BibleVersion = "NVI" | "NAA" | "NAC" | "KJA";
+export type HighlightScope = "verse" | "word";
+export type HighlightColor = "gold" | "sage" | "clay";
+
+export interface BibleHighlight {
+  id: string;
+  readerId: string;
+  version: BibleVersion;
+  book: string;
+  chapter: number;
+  verse: number;
+  scope: HighlightScope;
+  color: HighlightColor;
+  wordIndex?: number;
+  wordText?: string;
+  createdAt: string;
+}
+
+export interface HighlightFilter {
+  readerId?: string;
+  version?: BibleVersion;
+  book?: string;
+  chapter?: number;
+}
+
+export interface BibleBook {
+  id: string;
+  name: string;
+  testament: "AT" | "NT";
+  chapters: number;
+  order?: number;
+}
+
+export interface BibleVerse {
+  number: number;
+  text: string;
+}
+
+export interface BiblePassage {
+  version: BibleVersion;
+  book: string;
+  bookName: string;
+  chapter: number;
+  totalChapters: number;
+  verses: BibleVerse[];
+}
+
+export interface BibleProjectVideo {
+  id: string;
+  title: string;
+  bookIds: string[];
+  topic: string;
+  duration: string;
+  youtubeUrl: string;
+  embedUrl: string;
+  playlistUrl: string;
+  description?: string;
 }

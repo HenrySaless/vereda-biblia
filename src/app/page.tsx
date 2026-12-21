@@ -10,20 +10,31 @@ import {
 } from "../components/MotionPrimitives.tsx";
 import { bibles } from "../data/bibles.ts";
 import { books } from "../data/books.ts";
+import { churches } from "../data/churches.ts";
+import { seedCommunityQuestions } from "../data/community-seed.ts";
 import { courses } from "../data/courses.ts";
+import { devotionalModalitiesSummary } from "../data/devotionals.ts";
 import { eras } from "../data/eras.ts";
+import { nationalEvents } from "../data/events.ts";
 import { insights } from "../data/insights.ts";
+import { talks } from "../data/talks.ts";
 
 const groups = [
   {
-    name: "Ler",
-    note: "Comece pelo texto.",
+    name: "Palavra",
+    note: "Ler, meditar e situar o texto.",
     items: [
       {
         href: "/biblias",
-        title: "Bíblias grátis",
-        count: `${bibles.length} apps e sites`,
-        text: "Apps e sites que oferecem a Bíblia de graça, em várias versões, com áudio, leitura offline e textos originais.",
+        title: "Bíblia e leitura",
+        count: `4 versões + ${bibles.length} recursos`,
+        text: "Leitor no site em NVI, NAA, NAC e KJA com grifos em versículos e palavras, vídeos do BibleProject Português e diretório de Bíblias grátis.",
+      },
+      {
+        href: "/devocional",
+        title: "Devocional Clássica",
+        count: `${devotionalModalitiesSummary.length} modalidades`,
+        text: "Plano anual de 365 dias, leitura em ordem cronológica pelas eras bíblicas e devocional personalizado por tema e ritmo.",
       },
       {
         href: "/contexto",
@@ -34,44 +45,74 @@ const groups = [
     ],
   },
   {
-    name: "Entender",
-    note: "O porquê dos detalhes.",
+    name: "Entendimento",
+    note: "Fé, perguntas e diálogo.",
     items: [
       {
         href: "/por-que",
         title: "Por quê?",
-        count: `${insights.length} curiosidades`,
-        text: "Os dois cantos do galo, a manjedoura, o véu rasgado: explicações com referências e o grau de consenso entre estudiosos.",
+        count: `${insights.length} estudos`,
+        text: "Curiosidades bíblicas, teologia pentecostal, ensinamentos da Bola de Neve Church / Ap. Rina e JesusCopy com referências e consenso.",
+      },
+      {
+        href: "/comunidade",
+        title: "Comunidade de debates",
+        count: `${seedCommunityQuestions.length} debates`,
+        text: "Publique perguntas, dê votos up e registre seu posicionamento entre Concordo totalmente, Concordo em partes ou Discordo.",
       },
     ],
   },
   {
-    name: "Estudar",
-    note: "Teologia sem mensalidade.",
+    name: "Formação",
+    note: "Estudo estruturado e edificação.",
     items: [
       {
         href: "/cursos",
-        title: "Cursos de teologia grátis",
+        title: "Cursos de teologia",
         count: `${courses.length} cursos`,
-        text: "Cursos de seminários e universidades, agrupados por área, idioma, nível e certificado.",
+        text: "Trilha sequencial em 6 etapas com pré-requisitos claros, seminários gratuitos, línguas originais e formações do JesusCopy.",
       },
-    ],
-  },
-  {
-    name: "Recursos",
-    note: "Para a estante.",
-    items: [
+      {
+        href: "/pregacoes",
+        title: "Grandes pregações",
+        count: `${talks.length} mensagens`,
+        text: "Curadoria de sermões marcantes nacionais e internacionais, de Douglas Gonçalves (JesusCopy) e Ap. Rina a Billy Graham e Tim Keller.",
+      },
       {
         href: "/livros",
         title: "Livros recomendados",
         count: `${books.length} livros`,
-        text: "Clássicos aceitos pela maioria das igrejas: C.S. Lewis, Billy Graham, John Stott, Bonhoeffer e outros.",
+        text: "Clássicos de C.S. Lewis, Billy Graham, John Stott e Bonhoeffer ao lado de obras do JesusCopy para aprofundar a caminhada.",
+      },
+    ],
+  },
+  {
+    name: "Comunhão & Apoio",
+    note: "Igreja local, eventos e missão.",
+    items: [
+      {
+        href: "/igrejas",
+        title: "Igrejas próximas",
+        count: `${churches.length} igrejas`,
+        text: "Encontre igrejas por proximidade, denominação, público-alvo, modelo e presença de célula, com horários e redes sociais.",
+      },
+      {
+        href: "/eventos",
+        title: "Eventos nacionais",
+        count: `${nationalEvents.length} encontros`,
+        text: "Conferências e encontros cristãos separados pelas 5 regiões do Brasil, com destaques como Dunamis, JesusCopy e Bola de Neve.",
+      },
+      {
+        href: "/apoie",
+        title: "Apoie o projeto",
+        count: "Pix · PayPal · Stripe",
+        text: "Ajude a manter o Vereda 100% gratuito e sem paywall por meio de contribuição voluntária transparente.",
       },
       {
         href: "/sobre",
         title: "Sobre o Vereda",
         count: "Critérios",
-        text: "Como escolhemos cada item, como o site se mantém e como sugerir uma indicação.",
+        text: "Como escolhemos cada item, como o site se mantém aberto e os princípios editoriais da curadoria.",
       },
     ],
   },
@@ -116,8 +157,8 @@ export default function Home() {
               meus pés é a tua palavra.” <span className="text-gold/90">(Salmo 119:105)</span>
             </p>
             <p data-hero-meta className="max-w-md leading-relaxed text-paper/85 sm:justify-self-end sm:text-right">
-              Onde ler a Bíblia de graça, o mundo em que ela foi escrita e o porquê dos detalhes. Curadoria aberta para cristãos de
-              todas as tradições.
+              Leitor bíblico com vídeos do BibleProject, devocional clássica, teologia, grandes pregações, comunidade de debates e
+              igrejas próximas — gratuito e aberto.
             </p>
           </div>
 
@@ -126,16 +167,22 @@ export default function Home() {
               href="/biblias"
               className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-ink shadow-[0_14px_30px_-10px_rgba(195,154,85,0.48)] transition-[background-color,box-shadow] duration-200 hover:bg-paper"
             >
-              <span>Encontrar uma Bíblia grátis</span>
+              <span>Abrir leitor bíblico</span>
               <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </MagneticLink>
             <MagneticLink
-              href="/por-que"
+              href="/comunidade"
               className="inline-flex items-center gap-2 rounded-full border border-paper/35 bg-paper/[0.04] px-7 py-3.5 text-sm font-semibold text-paper transition-[border-color,color,background-color] duration-200 hover:border-gold hover:bg-gold/10 hover:text-gold"
             >
-              Ver as curiosidades
+              Participar da comunidade
+            </MagneticLink>
+            <MagneticLink
+              href="/por-que"
+              className="inline-flex items-center gap-2 rounded-full border border-paper/25 bg-transparent px-6 py-3.5 text-sm font-medium text-paper/90 transition-[border-color,color,background-color] duration-200 hover:border-gold hover:bg-gold/10 hover:text-gold"
+            >
+              Ver o “Por quê?”
             </MagneticLink>
           </div>
         </div>
