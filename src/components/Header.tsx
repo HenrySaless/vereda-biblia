@@ -13,8 +13,41 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<NavGroupId | null>(null);
+  const [pinnedGroup, setPinnedGroup] = useState<NavGroupId | null>(null);
   const desktopNavRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function cancelCloseTimer() {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }
+
+  function openByHover(id: NavGroupId) {
+    cancelCloseTimer();
+    setOpenGroup(id);
+  }
+
+  function closeWithDelay(id: NavGroupId) {
+    cancelCloseTimer();
+    if (pinnedGroup === id) return;
+    closeTimerRef.current = setTimeout(() => {
+      setOpenGroup((cur) => (cur === id && pinnedGroup !== id ? null : cur));
+    }, 180);
+  }
+
+  function toggleByClick(id: NavGroupId) {
+    cancelCloseTimer();
+    if (pinnedGroup === id && openGroup === id) {
+      setPinnedGroup(null);
+      setOpenGroup(null);
+    } else {
+      setPinnedGroup(id);
+      setOpenGroup(id);
+    }
+  }
 
   useEffect(() => {
     function onScroll() {
@@ -26,17 +59,25 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    cancelCloseTimer();
     setMenuOpen(false);
     setOpenGroup(null);
+    setPinnedGroup(null);
   }, [pathname]);
+
+  useEffect(() => {
+    return () => cancelCloseTimer();
+  }, []);
 
   useEffect(() => {
     if (!menuOpen && !openGroup) return;
 
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") {
+        cancelCloseTimer();
         setMenuOpen(false);
         setOpenGroup(null);
+        setPinnedGroup(null);
       }
     }
 
@@ -46,7 +87,9 @@ export function Header() {
         setMenuOpen(false);
       }
       if (openGroup && desktopNavRef.current && !desktopNavRef.current.contains(target)) {
+        cancelCloseTimer();
         setOpenGroup(null);
+        setPinnedGroup(null);
       }
     }
 
@@ -89,14 +132,14 @@ export function Header() {
                 <li
                   key={group.id}
                   className="relative"
-                  onMouseEnter={() => setOpenGroup(group.id)}
-                  onMouseLeave={() => setOpenGroup((cur) => (cur === group.id ? null : cur))}
+                  onMouseEnter={() => openByHover(group.id)}
+                  onMouseLeave={() => closeWithDelay(group.id)}
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    onClick={() => setOpenGroup((cur) => (cur === group.id ? null : group.id))}
+                    onClick={() => toggleByClick(group.id)}
                     className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 ${
                       groupActive
                         ? "bg-ink text-paper dark:bg-gold dark:text-ink"
@@ -118,40 +161,43 @@ export function Header() {
                     </svg>
                   </button>
 
+                  {/* Wrapper com pt-2 mantém área contínua sob o cursor sem vão morto entre botão e painel */}
                   <div
                     id={panelId}
                     hidden={!isOpen}
-                    className={
-                      isOpen
-                        ? "animate-swap absolute left-0 top-full z-40 mt-2 w-64 rounded-2xl border border-line bg-background p-2 shadow-[var(--shadow-elevated)]"
-                        : "hidden"
-                    }
+                    className={isOpen ? "absolute left-0 top-full z-40 w-64 pt-2" : "hidden"}
                   >
-                    <p className="px-3 pb-1.5 pt-1 text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">
-                      {group.subtitle}
-                    </p>
-                    <ul className="space-y-0.5">
-                      {group.items.map((item) => {
-                        const active = pathname === item.href || pathname?.startsWith(`${item.href}/`);
-                        return (
-                          <li key={item.href}>
-                            <Link
-                              href={item.href}
-                              aria-current={active ? "page" : undefined}
-                              onClick={() => setOpenGroup(null)}
-                              className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
-                                active
-                                  ? "bg-ink text-paper dark:bg-gold dark:text-ink"
-                                  : "text-foreground/85 hover:bg-foreground/[0.06] hover:text-foreground"
-                              }`}
-                            >
-                              <span>{item.label}</span>
-                              {active ? <span className="size-1.5 rounded-full bg-current" aria-hidden /> : null}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
+                    <div className="animate-swap rounded-2xl border border-line bg-background p-2 shadow-[var(--shadow-elevated)]">
+                      <p className="px-3 pb-1.5 pt-1 text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">
+                        {group.subtitle}
+                      </p>
+                      <ul className="space-y-0.5">
+                        {group.items.map((item) => {
+                          const active = pathname === item.href || pathname?.startsWith(`${item.href}/`);
+                          return (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                aria-current={active ? "page" : undefined}
+                                onClick={() => {
+                                  cancelCloseTimer();
+                                  setOpenGroup(null);
+                                  setPinnedGroup(null);
+                                }}
+                                className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+                                  active
+                                    ? "bg-ink text-paper dark:bg-gold dark:text-ink"
+                                    : "text-foreground/85 hover:bg-foreground/[0.06] hover:text-foreground"
+                                }`}
+                              >
+                                <span>{item.label}</span>
+                                {active ? <span className="size-1.5 rounded-full bg-current" aria-hidden /> : null}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
                   </div>
                 </li>
               );
@@ -194,7 +240,7 @@ export function Header() {
                                 href={item.href}
                                 aria-current={active ? "page" : undefined}
                                 onClick={() => setMenuOpen(false)}
-                                className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition-colors ${
+                                className={`flex items-center justify-between rounded-xl px-3 py-2 text-[15px] font-medium transition-colors ${
                                   active
                                     ? "bg-ink text-paper dark:bg-gold dark:text-ink"
                                     : "text-foreground/85 hover:bg-foreground/[0.06]"

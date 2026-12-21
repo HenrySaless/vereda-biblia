@@ -83,7 +83,7 @@ export const churches: Church[] = [
     weeklyInstagramSchedule:
       "Agenda semanal publicada toda segunda-feira no Instagram com horários de cultos, vigílias e endereço das células.",
     instagramUrl: "https://www.instagram.com/boladeneveoficial/",
-    youtubeUrl: "https://www.youtube.com/@boladenevechurch",
+    youtubeUrl: "https://www.youtube.com/@boladeneveoficial",
   },
   {
     id: "zoe-church-sp",
@@ -107,7 +107,7 @@ export const churches: Church[] = [
     weeklyInstagramSchedule:
       "Destaques semanais no Instagram com programação dos campi, encontros de jovens e reuniões de célula.",
     instagramUrl: "https://www.instagram.com/zionchurch/",
-    youtubeUrl: "https://www.youtube.com/@ZionChurchBr",
+    youtubeUrl: "https://www.youtube.com/@ZionChurch",
   },
   {
     id: "batista-do-morumbi-sp",
@@ -154,7 +154,6 @@ export const churches: Church[] = [
       { day: "Quinta-feira", time: "20h00", label: "Reunião de Oração" },
     ],
     instagramUrl: "https://www.instagram.com/ipbbarra/",
-    youtubeUrl: "https://www.youtube.com/@ipbbarra",
   },
   {
     id: "bola-de-neve-rio-rj",
@@ -178,7 +177,7 @@ export const churches: Church[] = [
     weeklyInstagramSchedule:
       "Programação semanal divulgada às terças no Instagram com horários dos cultos e escalas de célula.",
     instagramUrl: "https://www.instagram.com/boladeneveoficial/",
-    youtubeUrl: "https://www.youtube.com/@boladenevechurch",
+    youtubeUrl: "https://www.youtube.com/@boladeneveoficial",
   },
   {
     id: "lagoinha-sede-mg",
@@ -203,7 +202,7 @@ export const churches: Church[] = [
     weeklyInstagramSchedule:
       "Grade semanal completa no Instagram com todos os cultos no templo principal e programação jovem.",
     instagramUrl: "https://www.instagram.com/igrejabatistadalagoinha/",
-    youtubeUrl: "https://www.youtube.com/@IgrejaBatistadaLagoinha",
+    youtubeUrl: "https://www.youtube.com/@LagoinhaIBL",
   },
   {
     id: "presbiteriana-catedral-mg",
@@ -272,7 +271,6 @@ export const churches: Church[] = [
       { day: "Domingo", time: "18h30", label: "Culto da Família" },
     ],
     instagramUrl: "https://www.instagram.com/adportoalegre/",
-    youtubeUrl: "https://www.youtube.com/@adportoalegre",
   },
   {
     id: "bola-de-neve-florianopolis-sc",
@@ -296,7 +294,7 @@ export const churches: Church[] = [
     weeklyInstagramSchedule:
       "Programação semanal nos stories e feed do Instagram com endereço das células por bairro na Grande Florianópolis.",
     instagramUrl: "https://www.instagram.com/boladeneveoficial/",
-    youtubeUrl: "https://www.youtube.com/@boladenevechurch",
+    youtubeUrl: "https://www.youtube.com/@boladeneveoficial",
   },
   {
     id: "sara-nossa-terra-df",
@@ -320,7 +318,7 @@ export const churches: Church[] = [
     weeklyInstagramSchedule:
       "Agenda semanal postada no Instagram com horários dos cultos e roteiro das células.",
     instagramUrl: "https://www.instagram.com/saranossaterraoficial/",
-    youtubeUrl: "https://www.youtube.com/@SaraNossaTerraOficial",
+    youtubeUrl: "https://www.youtube.com/@SaraNossaTerra",
   },
   {
     id: "memorial-brasilia-df",
@@ -342,7 +340,6 @@ export const churches: Church[] = [
       { day: "Domingo", time: "18h30", label: "Culto de Adoração" },
       { day: "Quarta-feira", time: "19h30", label: "Culto de Oração" },
     ],
-    youtubeUrl: "https://www.youtube.com/@memorialbsb",
   },
   {
     id: "ibc-salvador-ba",
@@ -366,7 +363,6 @@ export const churches: Church[] = [
     weeklyInstagramSchedule:
       "Card semanal no Instagram informando tema das mensagens, programação infantil e células abertas.",
     instagramUrl: "https://www.instagram.com/ibcaoficial/",
-    youtubeUrl: "https://www.youtube.com/@ibcaoficial",
   },
   {
     id: "ad-recife-pe",
@@ -413,7 +409,6 @@ export const churches: Church[] = [
     weeklyInstagramSchedule:
       "Agenda semanal publicada no Instagram com horários de celebrações, encontros de célula e cursos de maturidade.",
     instagramUrl: "https://www.instagram.com/igrejavideira/",
-    youtubeUrl: "https://www.youtube.com/@IgrejaVideiraGoiania",
   },
   {
     id: "mir-manaus-am",
@@ -438,7 +433,6 @@ export const churches: Church[] = [
     weeklyInstagramSchedule:
       "Programação semanal divulgada no Instagram com agenda de cultos, congressos e localização de células.",
     instagramUrl: "https://www.instagram.com/mirsede/",
-    youtubeUrl: "https://www.youtube.com/@MIRAmazonas",
   },
   {
     id: "canaan-fortaleza-ce",
@@ -486,6 +480,6 @@ export const churches: Church[] = [
     weeklyInstagramSchedule:
       "Publicação semanal no Instagram com agenda de cultos, escola de discipulado e encontros em célula.",
     instagramUrl: "https://www.instagram.com/jesuscopy/",
-    youtubeUrl: "https://www.youtube.com/@JesusCopy",
+    youtubeUrl: "https://www.youtube.com/@jesus_copy",
   },
 ];

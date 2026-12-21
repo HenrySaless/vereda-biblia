@@ -28,7 +28,7 @@ export const talks: Talk[] = [
     summary:
       "Mensagem central do movimento JesusCopy sobre abandonar o cristianismo de aparência e imitar o caráter, a oração e a compaixão de Jesus no dia a dia.",
     scriptureRefs: ["1 Coríntios 11:1", "1 João 2:6", "Mateus 16:24"],
-    url: "https://www.youtube.com/@JesusCopy",
+    url: "https://www.youtube.com/@jesus_copy",
     featured: true,
   },
   {
@@ -44,7 +44,7 @@ export const talks: Talk[] = [
     summary:
       "Chamado à constância no lugar secreto, santidade e dependência do Espírito Santo para sustentar o ministério público sem esfriamento espiritual.",
     scriptureRefs: ["Mateus 6:6", "Romanos 12:1-2", "Levítico 6:13"],
-    url: "https://www.youtube.com/@JesusCopy/videos",
+    url: "https://www.youtube.com/@jesus_copy/videos",
     featured: true,
   },
   {
@@ -60,7 +60,7 @@ export const talks: Talk[] = [
     summary:
       "Pregação característica da metodologia Bola de Neve sobre alcançar jovens e culturas urbanas sem negociar a radicalidade da cruz nem o agir do Espírito Santo.",
     scriptureRefs: ["1 Coríntios 9:19-23", "Atos 2:1-4", "Romanos 12:2"],
-    url: "https://www.youtube.com/@boladenevechurch",
+    url: "https://www.youtube.com/@boladeneveoficial",
     featured: true,
   },
   {
@@ -122,7 +122,7 @@ export const talks: Talk[] = [
     summary:
       "Mensagem pastoral de forte alcance evangelístico sobre confiança em Deus durante crises emocionais e perdas aparentemente sem sentido.",
     scriptureRefs: ["Marcos 4:35-41", "Salmo 23:1-4", "Romanos 8:28"],
-    url: "https://www.youtube.com/@DeiveLeonardo",
+    url: "https://www.youtube.com/user/ediretoaoponto",
   },
   {
     id: "claudio-duarte-familia-alianca",
@@ -137,7 +137,7 @@ export const talks: Talk[] = [
     summary:
       "Comunicação acessível e bem-humorada com princípios bíblicos práticos sobre diálogo, reconciliação e cuidado mútuo no casamento e na família.",
     scriptureRefs: ["Efésios 5:21-33", "Colossenses 3:12-14", "Eclesiastes 4:9-12"],
-    url: "https://www.youtube.com/@PrClaudioDuarte",
+    url: "https://www.youtube.com/@pastorclaudioduarte",
   },
   {
     id: "billy-graham-cruz-esperanca",
@@ -245,6 +245,6 @@ export const talks: Talk[] = [
     summary:
       "Clamor profético por compaixão genuína, quebrantamento em oração e avivamento espiritual diante das necessidades urgentes da cidade e da igreja.",
     scriptureRefs: ["Neemias 1:1-11", "Romanos 9:1-3", "Atos 4:29-31"],
-    url: "https://www.youtube.com/@WorldChallenge",
+    url: "https://www.youtube.com/@world_challenge",
   },
 ];
