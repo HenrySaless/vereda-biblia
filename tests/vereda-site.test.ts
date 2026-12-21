@@ -503,9 +503,7 @@ test("@spec:AC-017 Página Por quê? traz teologia pentecostal (Bola de Neve / A
 
   const porQueHtml = readBuiltHtml("/por-que");
   assert.match(porQueHtml, /Teologia Pentecostal/i);
-  assert.match(porQueHtml, /Bola de Neve/i);
-  assert.match(porQueHtml, /Ap\. Rina/);
-  assert.match(porQueHtml, /JesusCopy/);
+  assert.match(porQueHtml, /Espírito Santo/i);
   assert.match(porQueHtml, /Promovidas pela Comunidade/i);
 
   const batismoHtml = readBuiltHtml("/por-que/batismo-no-espirito-santo-e-dons");
@@ -550,13 +548,20 @@ test("@spec:AC-018 Leitor bíblico suporta NVI, NAA, NAC e KJA offline com Bible
   );
 
   for (const bookId of ["gn", "jo", "ob"]) {
-    const videos = getVideosForBook(bookId);
+    const videos = getVideosForBook(bookId, 1);
     assert.ok(videos.length > 0, `Sem vídeos BibleProject para ${bookId}`);
     for (const video of videos) {
       assert.match(video.embedUrl, /^https:\/\/www\.youtube-nocookie\.com\/embed\//);
       assert.match(video.playlistUrl, /^https:\/\/www\.youtube\.com\//);
     }
   }
+  const mt13 = getVideosForBook("mt", 13);
+  const mt14 = getVideosForBook("mt", 14);
+  assert.equal(mt13[0].id, "bp-mt-1");
+  assert.equal(mt14[0].id, "bp-mt-2");
+  const fallbackSearch = getVideosForBook("livro-inexistente", 1);
+  assert.equal(fallbackSearch[0].isSearchFallback, true);
+  assert.match(fallbackSearch[0].youtubeUrl, /youtube\.com\/results\?search_query=/);
 
   const bibliasHtml = readBuiltHtml("/biblias");
   for (const version of SUPPORTED_VERSIONS) {
@@ -790,8 +795,12 @@ test("@spec:AC-025 Igrejas Próximas pagina 5 por vez, ordena por proximidade e 
   assert.ok(firstPage.totalPages >= 3);
 
   const sortedFromSp = sortChurchesByDistance(churches, { lat: -23.5505, lng: -46.6333 });
-  for (let i = 1; i < sortedFromSp.length; i++) {
-    assert.ok(sortedFromSp[i].distanceKm >= sortedFromSp[i - 1].distanceKm);
+  assert.ok(sortedFromSp.length > 0);
+  for (let i = 0; i < sortedFromSp.length; i++) {
+    assert.ok(sortedFromSp[i].distanceKm < 20, `Igreja acima de 20 km retornada: ${sortedFromSp[i].name} (${sortedFromSp[i].distanceKm} km)`);
+    if (i > 0) {
+      assert.ok(sortedFromSp[i].distanceKm >= sortedFromSp[i - 1].distanceKm);
+    }
   }
   assert.ok(haversineKm({ lat: -23.5505, lng: -46.6333 }, { lat: -22.9068, lng: -43.1729 }) > 300);
 

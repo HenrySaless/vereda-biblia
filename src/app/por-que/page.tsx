@@ -10,7 +10,7 @@ import type { Insight } from "../../lib/types.ts";
 export const metadata: Metadata = {
   title: "Por quê?",
   description:
-    "Curiosidades bíblicas, teologia pentecostal alinhada à Bola de Neve Church / Ap. Rina e JesusCopy, além de perguntas promovidas pela comunidade.",
+    "Curiosidades bíblicas, dúvidas sobre o Espírito Santo, dons espirituais e vida cristã prática, além de perguntas promovidas pela comunidade.",
 };
 
 function InsightCard({ item }: { item: Insight }) {
@@ -62,7 +62,7 @@ export default function PorQuePage() {
     <>
       <PageHeader
         title="Por quê?"
-        lede="Detalhes que passam batido numa leitura rápida, fundamentos da teologia pentecostal e do discipulado prático (Bola de Neve Church / Ap. Rina e JesusCopy), e perguntas promovidas pela comunidade."
+        lede="Detalhes que passam batido numa leitura rápida, dúvidas bíblicas sobre vida no Espírito e discipulado prático, e perguntas promovidas pela comunidade."
       >
         <div className="mt-6 flex flex-wrap gap-3 text-xs text-muted">
           <span className="inline-flex items-center gap-1.5">
@@ -81,10 +81,10 @@ export default function PorQuePage() {
         <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-              Bola de Neve Church · Ap. Rina · JesusCopy
+              Espírito Santo · Dons · Discipulado
             </p>
             <h2 id="pentecostal-heading" className="mt-1.5 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-              Teologia Pentecostal &amp; Discipulado Prático
+              Teologia Pentecostal &amp; Vida Cristã Prática
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
               Ensinamentos bíblicos sobre Espírito Santo, dons espirituais, cultura e missão, vida no altar e imitação prática de Cristo.

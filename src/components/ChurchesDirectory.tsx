@@ -9,6 +9,7 @@ import {
 } from "../data/churches.ts";
 import {
   CHURCHES_PER_PAGE,
+  MAX_NEARBY_KM,
   filterChurches,
   paginateChurches,
   sortChurchesByDistance,
@@ -71,7 +72,9 @@ export function ChurchesDirectory({ items }: { items: Church[] }) {
         setSelectedPreset("");
         setLocationLabel("Sua localização atual");
         setGeoStatus("granted");
-        setGeoMessage("Localização ativada: exibindo primeiro as igrejas mais próximas de você.");
+        setGeoMessage(
+          `Localização ativada: exibindo igrejas a menos de ${MAX_NEARBY_KM} km de você (da mais perto para a mais longe).`,
+        );
         setPage(1);
       },
       () => {
@@ -95,7 +98,9 @@ export function ChurchesDirectory({ items }: { items: Church[] }) {
       setCoords({ lat: preset.lat, lng: preset.lng });
       setLocationLabel(preset.label);
       setGeoStatus("granted");
-      setGeoMessage(`Ordenado por proximidade a ${preset.label}.`);
+      setGeoMessage(
+        `Exibindo igrejas a menos de ${MAX_NEARBY_KM} km de ${preset.label} (da mais perto para a mais longe).`,
+      );
     }
   }
 
@@ -109,7 +114,7 @@ export function ChurchesDirectory({ items }: { items: Church[] }) {
   }
 
   const ordered: ChurchWithDistance[] = useMemo(
-    () => (coords ? sortChurchesByDistance(items, coords) : items),
+    () => (coords ? sortChurchesByDistance(items, coords, MAX_NEARBY_KM) : items),
     [items, coords],
   );
 
@@ -329,7 +334,7 @@ export function ChurchesDirectory({ items }: { items: Church[] }) {
               Exibindo <strong className="font-semibold text-foreground">{paginated.items.length}</strong> de{" "}
               <strong className="font-semibold text-foreground">{paginated.totalItems}</strong>{" "}
               {paginated.totalItems === 1 ? "igreja" : "igrejas"}
-              {locationLabel ? ` · ordenado por ${locationLabel}` : ""}
+              {locationLabel ? ` · menos de ${MAX_NEARBY_KM} km de ${locationLabel}` : ""}
             </p>
             <span className="tabular-nums text-xs">
               Página {paginated.page} de {paginated.totalPages}
@@ -338,14 +343,38 @@ export function ChurchesDirectory({ items }: { items: Church[] }) {
 
           {paginated.items.length === 0 ? (
             <div className="rounded-2xl border border-line bg-surface p-8 text-center">
-              <p className="font-serif text-xl">Nenhuma igreja encontrada com essa combinação de filtros.</p>
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="mt-4 rounded-full bg-ink px-5 py-2 text-xs font-semibold text-paper dark:bg-gold dark:text-ink"
-              >
-                Limpar filtros
-              </button>
+              <p className="font-serif text-xl">
+                {coords
+                  ? `Nenhuma igreja cadastrada a menos de ${MAX_NEARBY_KM} km de ${locationLabel || "sua localização"} com esses filtros.`
+                  : "Nenhuma igreja encontrada com essa combinação de filtros."}
+              </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2.5">
+                {hasActiveFilters ? (
+                  <button
+                    type="button"
+                    onClick={clearAllFilters}
+                    className="rounded-full bg-ink px-5 py-2 text-xs font-semibold text-paper dark:bg-gold dark:text-ink"
+                  >
+                    Limpar filtros
+                  </button>
+                ) : null}
+                {coords ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCoords(null);
+                      setLocationLabel("");
+                      setSelectedPreset("");
+                      setGeoStatus("idle");
+                      setGeoMessage("");
+                      setPage(1);
+                    }}
+                    className="rounded-full border border-line bg-background px-5 py-2 text-xs font-semibold text-foreground hover:border-gold"
+                  >
+                    Ver todas as cidades
+                  </button>
+                ) : null}
+              </div>
             </div>
           ) : (
             <ul className="space-y-4">

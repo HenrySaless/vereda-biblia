@@ -134,8 +134,15 @@ export function BibleReader() {
     () => bibleCatalog.filter((b) => b.testament === "NT"),
     [],
   );
-  const videos = useMemo(() => getVideosForBook(currentBook.id), [currentBook.id]);
+  const videos = useMemo(
+    () => getVideosForBook(currentBook.id, chapter),
+    [currentBook.id, chapter],
+  );
   const activeVideo = videos[selectedVideoIdx] ?? videos[0];
+
+  useEffect(() => {
+    setSelectedVideoIdx(0);
+  }, [currentBook.id, chapter]);
 
   // Deep-link inicial via window.location.search (sem useSearchParams para manter SSG em /biblias)
   useEffect(() => {
@@ -832,7 +839,9 @@ export function BibleReader() {
                         : "border-line bg-background text-muted hover:border-gold"
                     }`}
                   >
-                    Parte {idx + 1}
+                    {vid.chapterStart && vid.chapterEnd
+                      ? `Cap. ${vid.chapterStart}–${vid.chapterEnd}`
+                      : `Parte ${idx + 1}`}
                   </button>
                 ))}
               </div>
@@ -840,17 +849,37 @@ export function BibleReader() {
 
             {activeVideo ? (
               <div className="mt-4">
-                <div className="aspect-video overflow-hidden rounded-2xl border border-line bg-ink">
-                  <iframe
-                    src={activeVideo.embedUrl}
-                    title={activeVideo.title}
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    className="h-full w-full border-0"
-                  />
-                </div>
+                {activeVideo.isSearchFallback || !activeVideo.embedUrl ? (
+                  <div className="rounded-2xl border border-line bg-background p-5 text-center">
+                    <p className="font-serif text-base font-semibold">
+                      Vídeo específico não encontrado na playlist
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                      Clique abaixo para abrir o YouTube já pesquisando por {currentBook.name}.
+                    </p>
+                    <a
+                      href={activeVideo.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-paper transition-opacity hover:opacity-90 dark:bg-gold dark:text-ink"
+                    >
+                      Pesquisar {currentBook.name} no YouTube ↗
+                    </a>
+                  </div>
+                ) : (
+                  <div className="aspect-video overflow-hidden rounded-2xl border border-line bg-ink">
+                    <iframe
+                      key={activeVideo.id}
+                      src={activeVideo.embedUrl}
+                      title={activeVideo.title}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      className="h-full w-full border-0"
+                    />
+                  </div>
+                )}
 
                 <div className="mt-4 space-y-2">
                   <div className="flex flex-wrap items-center gap-2 text-[11px]">

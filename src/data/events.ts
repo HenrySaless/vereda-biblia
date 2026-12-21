@@ -37,7 +37,7 @@ export const nationalEvents: NationalEvent[] = [
     description:
       "Conferência anual do movimento Dunamis reunindo milhares de jovens e líderes cristãos de todo o Brasil para ensino bíblico, adoração e envio missionário.",
     highlights: ["Avivamento universitário e jovem", "Transmissão ao vivo e presencial", "Pregações e oficinas"],
-    url: "https://dunamismovement.com/",
+    url: "https://dunamiscon.com.br/",
     featured: true,
   },
   {
@@ -52,7 +52,7 @@ export const nationalEvents: NationalEvent[] = [
     description:
       "Imersões espirituais e escolas de discipulado na Dunamis Farm voltadas a consagração, vida devocional, formação de caráter e vocação no Reino.",
     highlights: ["Retiro de consagração", "Discipulado intensivo", "Comunhão e missão"],
-    url: "https://dunamismovement.com/farm/",
+    url: "https://dunamismovement.com/",
     featured: true,
   },
   {
@@ -203,16 +203,16 @@ export const nationalEvents: NationalEvent[] = [
   },
   {
     id: "despertar-belem-norte",
-    name: "Encontro Norte de Avivamento e Missão",
-    organizer: "Redes Cristãs do Pará e Amazônia",
+    name: "Congresso da UMADBEL — Assembleia de Deus em Belém",
+    organizer: "Assembleia de Deus em Belém (Igreja-Mãe)",
     region: "Norte",
     city: "Belém",
     state: "PA",
     period: "Anual (2º semestre)",
-    format: "Presencial",
+    format: "Online e Presencial",
     description:
-      "Conferência interdenominacional em Belém dedicada à oração, ensino bíblico e envio missionário para comunidades urbanas e ribeirinhas do Pará.",
-    highlights: ["Unidade entre igrejas locais", "Foco evangelístico no Norte", "Capacitação de jovens"],
-    url: "https://www.youtube.com/results?search_query=conferencia+crista+belem+para",
+      "Tradicional congresso da juventude e igrejas em Belém do Pará — berço do pentecostalismo no Brasil — dedicado à Palavra, oração e envio missionário na Amazônia.",
+    highlights: ["Igreja-Mãe em Belém do Pará", "Foco evangelístico e missionário no Norte", "Mobilização de jovens"],
+    url: "https://adbelem.org.br/",
   },
 ];

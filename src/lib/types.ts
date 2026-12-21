@@ -203,10 +203,13 @@ export interface BibleProjectVideo {
   id: string;
   title: string;
   bookIds: string[];
+  chapterStart?: number;
+  chapterEnd?: number;
   topic: string;
   duration: string;
   youtubeUrl: string;
   embedUrl: string;
   playlistUrl: string;
   description?: string;
+  isSearchFallback?: boolean;
 }

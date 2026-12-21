@@ -1,6 +1,7 @@
 import type { Church, ChurchAudience, ChurchModel } from "../data/churches.ts";
 
 export const CHURCHES_PER_PAGE = 5;
+export const MAX_NEARBY_KM = 20;
 
 export interface Coordinates {
   lat: number;
@@ -41,13 +42,19 @@ export function haversineKm(a: Coordinates, b: Coordinates): number {
 export function sortChurchesByDistance(
   items: Church[],
   coords: Coordinates,
+  maxDistanceKm: number | null = MAX_NEARBY_KM,
 ): Array<Church & { distanceKm: number }> {
-  return items
+  const withDistance = items
     .map((church) => ({
       ...church,
       distanceKm: Math.round(haversineKm(coords, { lat: church.lat, lng: church.lng }) * 10) / 10,
     }))
     .sort((a, b) => a.distanceKm - b.distanceKm);
+
+  if (maxDistanceKm === null) {
+    return withDistance;
+  }
+  return withDistance.filter((church) => church.distanceKm < maxDistanceKm);
 }
 
 export function filterChurches<T extends Church>(items: T[], filters: ChurchFilters): T[] {
