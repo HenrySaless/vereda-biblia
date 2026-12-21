@@ -1,7 +1,7 @@
 {
   "feature": "vereda-site",
-  "timestamp": "2026-12-21T22:29:38.651Z",
-  "gitRev": "9f80152",
+  "timestamp": "2026-12-21T22:52:43.310Z",
+  "gitRev": "8e2597c",
   "command": "node --test --test-reporter=tap tests/vereda-site.test.ts",
   "reporter": "tap",
   "exitCode": 0,

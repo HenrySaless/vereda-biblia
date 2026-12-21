@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   cityPresets,
   type Church,
@@ -44,14 +44,62 @@ export function ChurchesDirectory({ items }: { items: Church[] }) {
   const [stateFilter, setStateFilter] = useState<string>("");
   const [selectedPreset, setSelectedPreset] = useState<string>("");
   const [page, setPage] = useState<number>(1);
+  const [nearbyItems, setNearbyItems] = useState<ChurchWithDistance[] | null>(null);
+  const [nearbyProvider, setNearbyProvider] = useState<"google" | "osm" | "curated" | null>(null);
+  const [nearbyLoading, setNearbyLoading] = useState(false);
+
+  useEffect(() => {
+    if (!coords) {
+      setNearbyItems(null);
+      setNearbyProvider(null);
+      setNearbyLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setNearbyLoading(true);
+
+    fetch(
+      `/api/churches/nearby?lat=${encodeURIComponent(String(coords.lat))}&lng=${encodeURIComponent(String(coords.lng))}&radiusKm=${MAX_NEARBY_KM}`,
+      { signal: controller.signal },
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { items?: ChurchWithDistance[]; provider?: "google" | "osm" | "curated" } | null) => {
+        if (controller.signal.aborted) return;
+        if (data && Array.isArray(data.items)) {
+          setNearbyItems(data.items);
+          setNearbyProvider(data.provider ?? "curated");
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setNearbyItems(null);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setNearbyLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [coords]);
+
+  const activeSource: ChurchWithDistance[] = useMemo(() => {
+    if (coords) {
+      if (nearbyItems) return nearbyItems;
+      return sortChurchesByDistance(items, coords, MAX_NEARBY_KM);
+    }
+    return items;
+  }, [items, coords, nearbyItems]);
 
   const denominations = useMemo(
-    () => [...new Set(items.map((c) => c.denomination))].sort((a, b) => a.localeCompare(b, "pt-BR")),
-    [items],
+    () => [...new Set(activeSource.map((c) => c.denomination))].sort((a, b) => a.localeCompare(b, "pt-BR")),
+    [activeSource],
   );
   const states = useMemo(
-    () => [...new Set(items.map((c) => c.state))].sort((a, b) => a.localeCompare(b, "pt-BR")),
-    [items],
+    () => [...new Set(activeSource.map((c) => c.state).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR")),
+    [activeSource],
   );
 
   function requestGeolocation() {
@@ -113,10 +161,7 @@ export function ChurchesDirectory({ items }: { items: Church[] }) {
     setPage(1);
   }
 
-  const ordered: ChurchWithDistance[] = useMemo(
-    () => (coords ? sortChurchesByDistance(items, coords, MAX_NEARBY_KM) : items),
-    [items, coords],
-  );
+  const ordered: ChurchWithDistance[] = activeSource;
 
   const filtered = useMemo(
     () =>
@@ -178,9 +223,17 @@ export function ChurchesDirectory({ items }: { items: Church[] }) {
             </label>
           </div>
         </div>
-        {geoMessage ? (
+        {geoMessage || nearbyLoading ? (
           <p aria-live="polite" className="mt-3 text-xs font-medium text-accent">
-            {geoMessage}
+            {nearbyLoading
+              ? `Buscando igrejas reais a menos de ${MAX_NEARBY_KM} km no mapa...`
+              : `${geoMessage}${
+                  nearbyProvider === "google"
+                    ? " (Google Maps + Curadoria Vereda)"
+                    : nearbyProvider === "osm"
+                      ? " (Mapa ao vivo OpenStreetMap + Curadoria Vereda)"
+                      : ""
+                }`}
           </p>
         ) : null}
       </section>
@@ -390,7 +443,9 @@ export function ChurchesDirectory({ items }: { items: Church[] }) {
                         {church.name}
                       </h3>
                       <p className="mt-0.5 text-xs text-muted">
-                        {church.neighborhood} · {church.city} ({church.state})
+                        {[church.neighborhood, church.city && church.state ? `${church.city} (${church.state})` : church.city || church.state]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5 text-xs">
@@ -454,30 +509,39 @@ export function ChurchesDirectory({ items }: { items: Church[] }) {
                     ) : null}
                   </div>
 
-                  {church.instagramUrl || church.youtubeUrl ? (
-                    <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                      {church.instagramUrl ? (
-                        <a
-                          href={church.instagramUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-background px-3.5 py-1.5 font-medium text-foreground transition-colors hover:border-gold"
-                        >
-                          Instagram
-                        </a>
-                      ) : null}
-                      {church.youtubeUrl ? (
-                        <a
-                          href={church.youtubeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-background px-3.5 py-1.5 font-medium text-foreground transition-colors hover:border-gold"
-                        >
-                          YouTube
-                        </a>
-                      ) : null}
-                    </div>
-                  ) : null}
+                  <div className="mt-4 flex flex-wrap gap-2 text-xs">
+                    <a
+                      href={
+                        church.mapsUrl ||
+                        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${church.name} ${church.lat},${church.lng}`)}`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-gold/75 bg-gold/10 px-3.5 py-1.5 font-semibold text-foreground transition-colors hover:bg-gold hover:text-ink"
+                    >
+                      Ver no Google Maps ↗
+                    </a>
+                    {church.instagramUrl ? (
+                      <a
+                        href={church.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-background px-3.5 py-1.5 font-medium text-foreground transition-colors hover:border-gold"
+                      >
+                        Instagram
+                      </a>
+                    ) : null}
+                    {church.youtubeUrl ? (
+                      <a
+                        href={church.youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-background px-3.5 py-1.5 font-medium text-foreground transition-colors hover:border-gold"
+                      >
+                        YouTube
+                      </a>
+                    ) : null}
+                  </div>
                 </li>
               ))}
             </ul>

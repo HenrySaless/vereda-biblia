@@ -5,12 +5,12 @@
   "domains": [],
   "clientRequest": "analise o site facul.dev/pt/about. Crie um rep no github já com dominio na vercel. Quero que você faça nesse estilo, mas o foco do site vai ser biblia: leitura (apps ou websites que disponibilizam gratuitamente a leitura da biblia em varias versões), contextos historicos, curiosidades e insight sobre o porque foi daquela forma (como os 3 cantos do galo); aba parecida com a do facul.dev para teologia e cursos; outras abas como indicação de livros gospels com monetização pela Amazon (livros respeitados e aceitos pela maioria das denominações, C.S. Lewis, Billy Graham).",
   "review": {
-    "summary": "Atualizacao dos documentos PRD, ADR, TDD, Research, Spec (AC-001..AC-026) e Tasks (T-001..T-016 cobrindo todos os arquivos src/**) para a expansao R1-R5 do Vereda, preservando o pedido literal original e os criterios AC-001..AC-012.",
-    "reviewer": "teamwork_test_writer",
+    "summary": "Projeto novo (sem domínios ou PRDs/ADRs anteriores). Constituicao base verificada (P-001 e P-002); sem segredos em código, AMAZON_TAG via variável de ambiente, links de afiliado marcados com rel=sponsored e aviso explícito.",
+    "reviewer": "Antigravity (sessão 46a91474-c3dd-4d8d-8e06-b24f4c92178e)",
     "conflicts": [],
-    "fingerprint": "6b1a0909af48cef8e1249e1c0573944fd3459d288b01dcd4cda66d4f8398301e",
-    "ownFingerprint": "6b1a0909af48cef8e1249e1c0573944fd3459d288b01dcd4cda66d4f8398301e",
-    "reviewedAt": "2026-12-21T19:49:02.925Z",
+    "fingerprint": "5b941471798881fbe5d51633a307c8954baf06f7549f44ff01af03ee5cd0bf62",
+    "ownFingerprint": "5b941471798881fbe5d51633a307c8954baf06f7549f44ff01af03ee5cd0bf62",
+    "reviewedAt": "2026-12-21T22:47:04.009Z",
     "documents": [
       ".spec/features/vereda-site/prd.md",
       ".spec/features/vereda-site/adr.md",

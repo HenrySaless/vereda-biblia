@@ -81,7 +81,7 @@
 ## T-015 — Igrejas Próximas (geolocalização, filtros e células) [concluida]
 
 - Refs: US-018, AC-025
-- Arquivos: src/data/churches.ts, src/lib/churches.ts, src/components/ChurchesDirectory.tsx, src/app/igrejas/page.tsx
+- Arquivos: src/data/churches.ts, src/lib/churches.ts, src/lib/churches-nearby.ts, src/app/api/churches/nearby/route.ts, src/components/ChurchesDirectory.tsx, src/app/igrejas/page.tsx
 
 ## T-016 — Eventos Nacionais por região do Brasil [concluida]
 

@@ -34,6 +34,9 @@ export interface Church {
   weeklyInstagramSchedule?: string;
   instagramUrl?: string;
   youtubeUrl?: string;
+  mapsUrl?: string;
+  address?: string;
+  source?: "curated" | "google" | "osm";
 }
 
 export interface CityPreset {
