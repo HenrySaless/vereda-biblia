@@ -212,10 +212,10 @@
       "codigo": "GLOB_SEM_ARQUIVOS",
       "feature": "—",
       "ref": "P-002",
-      "ocorrencias": 3,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-21T16:18:06.253Z",
-      "ultimaVez": "2026-12-21T16:19:08.310Z",
-      "gitRev": null
+      "ultimaVez": "2026-12-21T16:24:47.859Z",
+      "gitRev": "143cb85"
     },
     "ASM_ABERTA::vereda-site::ASM-001": {
       "codigo": "ASM_ABERTA",

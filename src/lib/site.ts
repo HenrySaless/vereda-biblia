@@ -3,7 +3,7 @@ export const SITE = {
   tagline: "Bíblia em contexto",
   description:
     "Onde ler a Bíblia de graça, o mundo em que ela foi escrita, o porquê dos detalhes, cursos de teologia gratuitos e livros recomendados.",
-  repo: "https://github.com/wendril126/vereda-biblia",
+  repo: "https://github.com/HenrySaless/vereda-biblia",
 };
 
 export const NAV = [
